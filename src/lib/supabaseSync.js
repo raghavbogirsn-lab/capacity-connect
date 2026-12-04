@@ -179,18 +179,65 @@ export async function updateProfileInDb(profileId, updates) {
   if (error) console.warn("Supabase profile sync warning:", error.message);
 }
 
+export async function uploadModuleAssetToStorage(file, moduleId = "general", kind = "docs") {
+  if (!supabase || !file) {
+    return { ok: false, error: "Supabase client is not configured." };
+  }
+
+  const safeModuleId = String(moduleId || "general").replace(/[^a-zA-Z0-9_-]/g, "_");
+  const safeName = String(file.name || "document").replace(/[^a-zA-Z0-9._-]/g, "_");
+  const uniquePrefix = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+  const storagePath = `${safeModuleId}/${kind}/${uniquePrefix}_${safeName}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("module-assets")
+    .upload(storagePath, file, {
+      cacheControl: "3600",
+      upsert: true,
+      contentType: file.type || "application/octet-stream"
+    });
+
+  if (uploadError) {
+    return { ok: false, error: uploadError.message };
+  }
+
+  const { data: publicData } = supabase.storage
+    .from("module-assets")
+    .getPublicUrl(storagePath);
+
+  return {
+    ok: true,
+    asset: {
+      id: `${kind}_${uniquePrefix}`,
+      name: file.name,
+      size: file.size,
+      type: file.type || "application/octet-stream",
+      url: publicData?.publicUrl || "",
+      storagePath
+    }
+  };
+}
+
 export async function upsertModuleInDb(mod, sortOrder = 100) {
-  if (!supabase) return;
+  if (!supabase) return { ok: false, error: "Supabase not configured" };
   const { error } = await supabase
     .from("learning_modules")
     .upsert(mapModuleToDb(mod, sortOrder), { onConflict: "id" });
-  if (error) console.warn("Supabase module upsert warning:", error.message);
+  if (error) {
+    console.warn("Supabase module upsert warning:", error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
 }
 
 export async function deleteModuleInDb(moduleId) {
-  if (!supabase) return;
+  if (!supabase) return { ok: false, error: "Supabase not configured" };
   const { error } = await supabase.from("learning_modules").delete().eq("id", moduleId);
-  if (error) console.warn("Supabase module delete warning:", error.message);
+  if (error) {
+    console.warn("Supabase module delete warning:", error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
 }
 
 export async function upsertTrainerInDb(trainer) {

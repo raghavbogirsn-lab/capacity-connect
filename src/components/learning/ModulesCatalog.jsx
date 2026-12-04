@@ -257,6 +257,34 @@ export const ModulesCatalog = () => {
                 <p style={{ fontSize: "0.76rem", color: "var(--text-secondary)", lineHeight: "1.4" }}>
                   {mod.shortDesc}
                 </p>
+
+                {hasFiles && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenDetail(mod)}
+                    style={{
+                      marginTop: "10px",
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "7px 10px",
+                      borderRadius: "var(--radius-sm)",
+                      background: "var(--accent-emerald-subtle)",
+                      border: "1px solid var(--accent-emerald-border)",
+                      color: "var(--accent-emerald)",
+                      fontSize: "0.74rem",
+                      fontWeight: 600,
+                      cursor: "pointer"
+                    }}
+                  >
+                    <span style={{ display: "flex", alignItems: "center", gap: "6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <Paperclip size={13} style={{ flexShrink: 0 }} />
+                      <span>{mod.attachments.length} PDF / SOP Attached: {mod.attachments[0]?.name}</span>
+                    </span>
+                    <ArrowRight size={13} style={{ flexShrink: 0 }} />
+                  </button>
+                )}
               </div>
 
               {/* Card Footer Metadata & Actions */}

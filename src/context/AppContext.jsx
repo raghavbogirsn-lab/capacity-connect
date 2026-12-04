@@ -8,7 +8,6 @@ import confetti from "canvas-confetti";
 import { isSupabaseConfigured } from "../lib/supabaseClient";
 import {
   fetchInitialWorkspaceData,
-  fetchProfileByRole,
   updateProfileInDb,
   upsertModuleInDb,
   deleteModuleInDb,
@@ -135,8 +134,12 @@ export const AppProvider = ({ children }) => {
     setCurrentUser(fallbackProfile);
     localStorage.setItem("cc_user_role", role);
     if (isSupabaseConfigured && isOnline) {
-      fetchProfileByRole(role).then((profileData) => {
-        if (profileData) applyProfileSnapshot(profileData);
+      fetchInitialWorkspaceData(role).then((data) => {
+        if (!data) return;
+        if (data.modules) setModulesList(data.modules);
+        if (data.trainers) setTrainersList(data.trainers);
+        if (data.lectures) setVideoLectures(data.lectures);
+        if (data.profile) applyProfileSnapshot(data.profile);
       });
     }
   };
@@ -154,10 +157,14 @@ export const AppProvider = ({ children }) => {
     setActiveTab("dashboard");
 
     if (isSupabaseConfigured && isOnline) {
-      fetchProfileByRole(role).then((profileData) => {
-        if (profileData) {
-          const mergedUser = { ...profileData.user, ...customData };
-          applyProfileSnapshot({ ...profileData, user: mergedUser });
+      fetchInitialWorkspaceData(role).then((data) => {
+        if (!data) return;
+        if (data.modules) setModulesList(data.modules);
+        if (data.trainers) setTrainersList(data.trainers);
+        if (data.lectures) setVideoLectures(data.lectures);
+        if (data.profile) {
+          const mergedUser = { ...data.profile.user, ...customData };
+          applyProfileSnapshot({ ...data.profile, user: mergedUser });
           if (Object.keys(customData).length > 0) {
             updateProfileInDb(mergedUser.id, {
               name: mergedUser.name,
@@ -591,7 +598,7 @@ export const AppProvider = ({ children }) => {
   };
 
   // Add new module (Trainer / Admin)
-  const handleAddModule = (newMod) => {
+  const handleAddModule = async (newMod) => {
     const generatedId = newMod.id || `M${String(modulesList.length + 1).padStart(2, "0")}`;
     const finalizedMod = {
       ...newMod,
@@ -611,32 +618,52 @@ export const AppProvider = ({ children }) => {
 
     setModulesList((prev) => [finalizedMod, ...prev]);
     if (isSupabaseConfigured && isOnline) {
-      upsertModuleInDb(finalizedMod, modulesList.length + 1);
+      const res = await upsertModuleInDb(finalizedMod, modulesList.length + 1);
+      if (!res?.ok) {
+        addToast(
+          "Cloud Sync Error",
+          `Module saved locally, but Supabase sync failed: ${res?.error || "Unknown error"}`,
+          "warning"
+        );
+        return finalizedMod;
+      }
     }
     addToast(
       "Module Uploaded",
-      `"${finalizedMod.title}" successfully added to the curriculum catalog.`,
+      `"${finalizedMod.title}" successfully published to the catalog & database.`,
       "success"
     );
     return finalizedMod;
   };
 
   // Update existing module (Trainer / Admin)
-  const handleUpdateModule = (updatedMod) => {
+  const handleUpdateModule = async (updatedMod) => {
     const existing = modulesList.find((m) => m.id === updatedMod.id);
     const merged = existing ? { ...existing, ...updatedMod } : updatedMod;
     setModulesList((prev) =>
       prev.map((mod) => (mod.id === updatedMod.id ? merged : mod))
     );
+    if (activeModuleData?.id === merged.id) {
+      setActiveModuleData(merged);
+    }
     if (isSupabaseConfigured && isOnline) {
       const idx = modulesList.findIndex((m) => m.id === updatedMod.id);
-      upsertModuleInDb(merged, idx >= 0 ? idx + 1 : 100);
+      const res = await upsertModuleInDb(merged, idx >= 0 ? idx + 1 : 100);
+      if (!res?.ok) {
+        addToast(
+          "Cloud Sync Error",
+          `Changes kept locally, but Supabase save failed: ${res?.error || "Unknown error"}`,
+          "warning"
+        );
+        return false;
+      }
     }
     addToast(
       "Module Updated",
-      `Changes to "${updatedMod.title}" successfully saved.`,
+      `Changes and attachments for "${merged.title}" saved to database.`,
       "success"
     );
+    return true;
   };
 
   // Delete module (Trainer / Admin)

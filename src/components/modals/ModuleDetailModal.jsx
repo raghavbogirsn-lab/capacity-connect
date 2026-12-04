@@ -20,6 +20,7 @@ export const ModuleDetailModal = () => {
     activeModal, 
     setActiveModal, 
     activeModuleData, 
+    modulesList,
     completedModules, 
     handleCompleteModule,
     handleRestartModule,
@@ -31,10 +32,11 @@ export const ModuleDetailModal = () => {
 
   if (activeModal !== "moduleDetail" || !activeModuleData) return null;
 
-  const isCompleted = completedModules.includes(activeModuleData.id);
+  const currentModule = modulesList?.find((m) => m.id === activeModuleData.id) || activeModuleData;
+  const isCompleted = completedModules.includes(currentModule.id);
   const isInstructorOrAdmin = userRole === "trainer" || userRole === "admin";
-  const hasPhotos = activeModuleData.photos && activeModuleData.photos.length > 0;
-  const hasAttachments = activeModuleData.attachments && activeModuleData.attachments.length > 0;
+  const hasPhotos = currentModule.photos && currentModule.photos.length > 0;
+  const hasAttachments = currentModule.attachments && currentModule.attachments.length > 0;
 
   const formatFileSize = (bytes) => {
     if (!bytes || bytes === 0) return "0 KB";
@@ -55,14 +57,14 @@ export const ModuleDetailModal = () => {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px", flexWrap: "wrap" }}>
-              <span className="mono badge badge-slate">{activeModuleData.id}</span>
-              <span className="badge badge-cyan">{activeModuleData.category}</span>
-              <span className="badge badge-emerald">+{activeModuleData.xpReward || 50} XP</span>
-              {hasPhotos && <span className="badge badge-cyan"><ImageIcon size={10} /> {activeModuleData.photos.length} Photos</span>}
-              {hasAttachments && <span className="badge badge-emerald"><Paperclip size={10} /> {activeModuleData.attachments.length} Files</span>}
+              <span className="mono badge badge-slate">{currentModule.id}</span>
+              <span className="badge badge-cyan">{currentModule.category}</span>
+              <span className="badge badge-emerald">+{currentModule.xpReward || 50} XP</span>
+              {hasPhotos && <span className="badge badge-cyan"><ImageIcon size={10} /> {currentModule.photos.length} Photos</span>}
+              {hasAttachments && <span className="badge badge-emerald"><Paperclip size={10} /> {currentModule.attachments.length} Files</span>}
             </div>
             <h2 style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)" }}>
-              {activeModuleData.title}
+              {currentModule.title}
             </h2>
           </div>
 
@@ -86,9 +88,9 @@ export const ModuleDetailModal = () => {
           marginBottom: "16px",
           flexWrap: "wrap"
         }}>
-          <div>Duration: <strong style={{ color: "var(--accent-primary)" }}>{activeModuleData.duration}</strong></div>
-          <div>Level: <strong style={{ color: "var(--text-primary)" }}>{activeModuleData.level}</strong></div>
-          <div>Competency: <strong style={{ color: "var(--accent-emerald)" }}>{activeModuleData.competencyVector}</strong></div>
+          <div>Duration: <strong style={{ color: "var(--accent-primary)" }}>{currentModule.duration}</strong></div>
+          <div>Level: <strong style={{ color: "var(--text-primary)" }}>{currentModule.level}</strong></div>
+          <div>Competency: <strong style={{ color: "var(--accent-emerald)" }}>{currentModule.competencyVector}</strong></div>
         </div>
 
         {/* Overview */}
@@ -97,7 +99,7 @@ export const ModuleDetailModal = () => {
             MODULE OVERVIEW & OPERATIONAL CONTEXT
           </h4>
           <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: "1.45" }}>
-            {activeModuleData.overview}
+            {currentModule.overview}
           </p>
         </div>
 
@@ -107,7 +109,7 @@ export const ModuleDetailModal = () => {
             CURRICULUM TOPICS & PRACTICAL LABS
           </h4>
           <ul style={{ fontSize: "0.78rem", color: "var(--text-secondary)", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            {activeModuleData.syllabus.map((item, idx) => (
+            {(currentModule.syllabus || []).map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
           </ul>
@@ -118,10 +120,12 @@ export const ModuleDetailModal = () => {
           <div style={{ marginBottom: "16px" }}>
             <h4 style={{ fontSize: "0.825rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <ImageIcon size={14} color="var(--accent-primary)" />
-              <span>OPERATIONAL RADAR IMAGERY & CHARTS ({activeModuleData.photos.length})</span>
+              <span>OPERATIONAL RADAR IMAGERY & CHARTS ({currentModule.photos.length})</span>
             </h4>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "10px" }}>
-              {activeModuleData.photos.map((photo) => (
+              {currentModule.photos.map((photo) => {
+                const photoSrc = photo.url || photo.dataUrl;
+                return (
                 <div
                   key={photo.id}
                   onClick={() => setPreviewPhoto(photo)}
@@ -137,7 +141,7 @@ export const ModuleDetailModal = () => {
                   title="Click to view full image"
                 >
                   <img
-                    src={photo.dataUrl}
+                    src={photoSrc}
                     alt={photo.name}
                     style={{ width: "100%", height: "95px", objectFit: "cover", display: "block" }}
                   />
@@ -150,7 +154,8 @@ export const ModuleDetailModal = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -160,49 +165,59 @@ export const ModuleDetailModal = () => {
           <div style={{ marginBottom: "16px" }}>
             <h4 style={{ fontSize: "0.825rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Paperclip size={14} color="var(--accent-emerald)" />
-              <span>ATTACHED SOP DOCUMENTS & MANUALS ({activeModuleData.attachments.length})</span>
+              <span>ATTACHED SOP DOCUMENTS & MANUALS ({currentModule.attachments.length})</span>
             </h4>
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-              {activeModuleData.attachments.map((file) => (
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              {currentModule.attachments.map((file) => {
+                const fileSrc = file.url || file.dataUrl;
+                return (
                 <div
                   key={file.id}
                   style={{
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "8px 12px",
+                    flexWrap: "wrap",
+                    gap: "10px",
+                    padding: "10px 12px",
                     background: "var(--bg-card-inset)",
                     border: "1px solid var(--border-subtle)",
                     borderRadius: "var(--radius-sm)",
                     fontSize: "0.76rem"
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", overflow: "hidden" }}>
-                    <FileText size={15} color="var(--accent-primary)" />
-                    <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{file.name}</span>
-                    <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-muted)" }}>({formatFileSize(file.size)})</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", overflow: "hidden", minWidth: 0, flex: 1 }}>
+                    <FileText size={15} color="var(--accent-primary)" style={{ flexShrink: 0 }} />
+                    <span style={{ fontWeight: 600, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{file.name}</span>
+                    <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-muted)", flexShrink: 0 }}>({formatFileSize(file.size)})</span>
                   </div>
 
-                  {file.dataUrl && (
-                    <a
-                      href={file.dataUrl}
-                      download={file.name}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        color: "var(--accent-primary)",
-                        textDecoration: "none",
-                        fontSize: "0.72rem",
-                        fontWeight: 600
-                      }}
-                    >
-                      <Download size={13} />
-                      <span>Download</span>
-                    </a>
+                  {fileSrc && (
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
+                      <a
+                        href={fileSrc}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-secondary btn-sm"
+                        style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
+                      >
+                        <ExternalLink size={12} />
+                        <span>View</span>
+                      </a>
+                      <a
+                        href={fileSrc}
+                        download={file.name}
+                        className="btn btn-primary btn-sm"
+                        style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
+                      >
+                        <Download size={12} />
+                        <span>Download</span>
+                      </a>
+                    </div>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -217,7 +232,7 @@ export const ModuleDetailModal = () => {
           marginBottom: "20px"
         }}>
           <strong style={{ color: "var(--accent-primary)" }}>Operational Takeaway: </strong>
-          <span style={{ color: "var(--text-secondary)" }}>{activeModuleData.operationalTakeaway}</span>
+          <span style={{ color: "var(--text-secondary)" }}>{currentModule.operationalTakeaway}</span>
         </div>
 
         {/* Action Buttons */}
@@ -226,7 +241,7 @@ export const ModuleDetailModal = () => {
             {isInstructorOrAdmin && (
               <button
                 onClick={() => {
-                  setEditingModuleData(activeModuleData);
+                  setEditingModuleData(currentModule);
                   setActiveModal("moduleEditor");
                 }}
                 className="btn btn-secondary btn-sm"
@@ -246,7 +261,7 @@ export const ModuleDetailModal = () => {
             {isCompleted && (
               <button
                 onClick={() => {
-                  handleRestartModule(activeModuleData.id);
+                  handleRestartModule(currentModule.id);
                 }}
                 className="btn btn-secondary btn-sm"
                 style={{ 
@@ -269,7 +284,7 @@ export const ModuleDetailModal = () => {
             </button>
             <button
               onClick={() => {
-                handleCompleteModule(activeModuleData.id);
+                handleCompleteModule(currentModule.id);
                 setActiveModal(null);
               }}
               disabled={isCompleted}
@@ -299,7 +314,7 @@ export const ModuleDetailModal = () => {
           >
             <div style={{ position: "relative", maxWidth: "90vw", maxHeight: "85vh" }} onClick={(e) => e.stopPropagation()}>
               <img
-                src={previewPhoto.dataUrl}
+                src={previewPhoto.url || previewPhoto.dataUrl}
                 alt={previewPhoto.name}
                 style={{ maxWidth: "100%", maxHeight: "80vh", borderRadius: "var(--radius-md)", display: "block", boxShadow: "var(--shadow-float)" }}
               />

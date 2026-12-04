@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useApp } from "../../context/AppContext";
+import { isSupabaseConfigured } from "../../lib/supabaseClient";
+import { uploadModuleAssetToStorage } from "../../lib/supabaseSync";
 import { 
   X, 
   Upload, 
@@ -25,10 +27,13 @@ export const ModuleEditorModal = () => {
     handleDeleteModule,
     userRole,
     modulesList,
-    addToast
+    addToast,
+    isOnline
   } = useApp();
 
   const isEditMode = Boolean(editingModuleData);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [savingModule, setSavingModule] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -105,37 +110,59 @@ export const ModuleEditorModal = () => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
   };
 
-  // Handle Photo Attachment
-  const handlePhotoUpload = (e) => {
+  const readFileAsDataUrl = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (event) => resolve(event.target.result);
+      reader.onerror = () => reject(new Error(`Failed to read ${file.name}`));
+      reader.readAsDataURL(file);
+    });
+
+  // Handle Photo Attachment (uploads to Supabase Storage when online)
+  const handlePhotoUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    files.forEach((file) => {
-      if (!file.type.startsWith("image/")) {
-        addToast("Invalid File Type", `${file.name} is not an image.`, "warning");
-        return;
-      }
+    setUploadingMedia(true);
+    try {
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+          addToast("Invalid File Type", `${file.name} is not an image.`, "warning");
+          continue;
+        }
 
-      const reader = new FileReader();
-      reader.onload = (event) => {
+        if (isSupabaseConfigured && isOnline) {
+          const uploadRes = await uploadModuleAssetToStorage(file, formData.id || "general", "photos");
+          if (uploadRes.ok) {
+            setFormData((prev) => ({
+              ...prev,
+              photos: [...prev.photos, uploadRes.asset]
+            }));
+            addToast("Photo Uploaded", `${file.name} uploaded to cloud storage.`, "success");
+            continue;
+          }
+          addToast("Upload Failed", `${file.name}: ${uploadRes.error}`, "warning");
+          continue;
+        }
+
+        const dataUrl = await readFileAsDataUrl(file);
         const photoObj = {
           id: "photo_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
           name: file.name,
           size: file.size,
           type: file.type,
-          dataUrl: event.target.result
+          dataUrl
         };
         setFormData((prev) => ({
           ...prev,
           photos: [...prev.photos, photoObj]
         }));
-        addToast("Photo Attached", `Attached ${file.name} successfully.`, "success");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Reset input
-    if (photoInputRef.current) photoInputRef.current.value = "";
+        addToast("Photo Attached", `Attached ${file.name} locally.`, "success");
+      }
+    } finally {
+      setUploadingMedia(false);
+      if (photoInputRef.current) photoInputRef.current.value = "";
+    }
   };
 
   const removePhoto = (photoId) => {
@@ -145,32 +172,51 @@ export const ModuleEditorModal = () => {
     }));
   };
 
-  // Handle Document / File Attachment
-  const handleFileUpload = (e) => {
+  // Handle Document / PDF Attachment (uploads to Supabase Storage when online)
+  const handleFileUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (event) => {
+    setUploadingMedia(true);
+    try {
+      for (const file of files) {
+        if (isSupabaseConfigured && isOnline) {
+          const uploadRes = await uploadModuleAssetToStorage(file, formData.id || "general", "docs");
+          if (uploadRes.ok) {
+            setFormData((prev) => ({
+              ...prev,
+              attachments: [...prev.attachments, uploadRes.asset]
+            }));
+            addToast("Document Uploaded", `${file.name} uploaded and ready to save.`, "success");
+            continue;
+          }
+          addToast("Upload Failed", `${file.name}: ${uploadRes.error}`, "warning");
+          continue;
+        }
+
+        if (file.size > 1024 * 1024) {
+          addToast("File Too Large Offline", `${file.name} exceeds 1 MB offline cache limit. Connect online to upload to cloud.`, "warning");
+          continue;
+        }
+
+        const dataUrl = await readFileAsDataUrl(file);
         const fileObj = {
           id: "file_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
           name: file.name,
           size: file.size,
           type: file.type || "application/octet-stream",
-          dataUrl: event.target.result
+          dataUrl
         };
         setFormData((prev) => ({
           ...prev,
           attachments: [...prev.attachments, fileObj]
         }));
-        addToast("Document Attached", `Attached ${file.name} successfully.`, "success");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Reset input
-    if (fileInputRef.current) fileInputRef.current.value = "";
+        addToast("Document Attached", `Attached ${file.name} locally.`, "success");
+      }
+    } finally {
+      setUploadingMedia(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
   };
 
   const removeAttachment = (fileId) => {
@@ -203,8 +249,13 @@ export const ModuleEditorModal = () => {
   };
 
   // Submit Handler
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (uploadingMedia) {
+      addToast("Upload in Progress", "Please wait for the file upload to finish before saving.", "info");
+      return;
+    }
 
     if (!formData.title.trim()) {
       addToast("Missing Information", "Please enter a module title.", "warning");
@@ -226,13 +277,17 @@ export const ModuleEditorModal = () => {
       syllabus: cleanSyllabus.length > 0 ? cleanSyllabus : ["Unit 1: Fundamentals"]
     };
 
-    if (isEditMode) {
-      handleUpdateModule(finalizedData);
-    } else {
-      handleAddModule(finalizedData);
+    setSavingModule(true);
+    try {
+      if (isEditMode) {
+        await handleUpdateModule(finalizedData);
+      } else {
+        await handleAddModule(finalizedData);
+      }
+      setActiveModal(null);
+    } finally {
+      setSavingModule(false);
     }
-
-    setActiveModal(null);
   };
 
   return (
@@ -516,6 +571,7 @@ export const ModuleEditorModal = () => {
               <button
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
+                disabled={uploadingMedia || savingModule}
                 className="btn btn-secondary btn-sm"
                 style={{
                   display: "flex",
@@ -526,12 +582,15 @@ export const ModuleEditorModal = () => {
                 }}
               >
                 <ImageIcon size={14} color="var(--accent-primary)" />
-                <span style={{ fontWeight: 600 }}>Attach Photos / Radar Imagery</span>
+                <span style={{ fontWeight: 600 }}>
+                  {uploadingMedia ? "Uploading..." : "Attach Photos / Radar Imagery"}
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
+                disabled={uploadingMedia || savingModule}
                 className="btn btn-secondary btn-sm"
                 style={{
                   display: "flex",
@@ -542,7 +601,9 @@ export const ModuleEditorModal = () => {
                 }}
               >
                 <FileText size={14} color="var(--accent-emerald)" />
-                <span style={{ fontWeight: 600 }}>Attach Documents & SOP Manuals</span>
+                <span style={{ fontWeight: 600 }}>
+                  {uploadingMedia ? "Uploading..." : "Attach PDF / SOP Manuals"}
+                </span>
               </button>
             </div>
 
@@ -566,7 +627,7 @@ export const ModuleEditorModal = () => {
                       }}
                     >
                       <img 
-                        src={photo.dataUrl} 
+                        src={photo.url || photo.dataUrl} 
                         alt={photo.name}
                         style={{ width: "100%", height: "90px", objectFit: "cover", display: "block" }} 
                       />
@@ -694,11 +755,20 @@ export const ModuleEditorModal = () => {
 
               <button
                 type="submit"
+                disabled={uploadingMedia || savingModule}
                 className="btn btn-primary"
-                style={{ gap: "6px" }}
+                style={{ gap: "6px", opacity: uploadingMedia || savingModule ? 0.7 : 1 }}
               >
                 <Upload size={14} />
-                <span>{isEditMode ? "Save Changes" : "Publish Module"}</span>
+                <span>
+                  {uploadingMedia
+                    ? "Uploading File..."
+                    : savingModule
+                    ? "Saving to Database..."
+                    : isEditMode
+                    ? "Save Changes"
+                    : "Publish Module"}
+                </span>
               </button>
             </div>
           </div>
