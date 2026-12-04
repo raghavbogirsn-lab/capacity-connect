@@ -299,7 +299,7 @@ export const VideoLecturesHub = () => {
       {/* Video Lectures Grid */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 330px), 1fr))",
         gap: "22px"
       }}>
         {filteredLectures.map((lecture) => (

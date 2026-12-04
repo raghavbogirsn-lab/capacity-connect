@@ -193,7 +193,7 @@ export const FracCompetencyModule = () => {
       </div>
 
       {/* Main Grid: Radar Chart on Left, AI Gap Engine & Readiness Score on Right */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: "24px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: "24px" }}>
         
         {/* Left Card: Glassmorphic Spider Radar Canvas */}
         <div className="glass-panel" style={{ padding: "24px", position: "relative" }}>

@@ -141,7 +141,7 @@ export const UploadVideoModal = () => {
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           
           {/* Row 1: Module Picker & Difficulty */}
-          <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "14px" }}>
+          <div className="grid-split-main" style={{ gap: "14px" }}>
             <div>
               <label style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "5px", marginBottom: "4px" }}>
                 <BookOpen size={12} />

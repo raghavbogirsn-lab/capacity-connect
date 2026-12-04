@@ -275,7 +275,7 @@ export const TrainerDashboard = () => {
       </div>
 
       {/* 2. Main Two-Column Workstation Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "24px" }}>
+      <div className="grid-split-main">
         
         {/* Left: Trainee Assessment & Grading Queue */}
         <div className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "18px" }}>

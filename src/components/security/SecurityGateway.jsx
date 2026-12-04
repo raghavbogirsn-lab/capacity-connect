@@ -183,7 +183,7 @@ export const SecurityGateway = () => {
       </div>
 
       {/* Mock OAuth 2.0 API Gateway & Schema Mapping Simulator */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: "20px" }}>
         
         {/* OAuth Simulator */}
         <div className="glass-panel" style={{ padding: "20px" }}>

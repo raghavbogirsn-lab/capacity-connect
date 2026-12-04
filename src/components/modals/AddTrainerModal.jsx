@@ -193,7 +193,7 @@ export const AddTrainerModal = () => {
           </div>
 
           {/* Row 3: Age, Date of Birth & Experience */}
-          <div style={{ display: "grid", gridTemplateColumns: "100px 150px 1fr", gap: "14px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))", gap: "14px" }}>
             <div>
               <label style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "4px" }}>
                 AGE *

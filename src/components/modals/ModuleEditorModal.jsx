@@ -272,7 +272,7 @@ export const ModuleEditorModal = () => {
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           
           {/* Row 1: ID, Title & Category */}
-          <div style={{ display: "grid", gridTemplateColumns: "110px 1fr 1fr", gap: "12px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: "12px" }}>
             <div>
               <label style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "4px" }}>
                 MODULE ID
@@ -321,7 +321,7 @@ export const ModuleEditorModal = () => {
           </div>
 
           {/* Row 2: Competency Vector, Level, Duration & XP */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 140px 110px 100px", gap: "12px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))", gap: "12px" }}>
             <div>
               <label style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text-muted)", display: "block", marginBottom: "4px" }}>
                 COMPETENCY VECTOR MAPPING

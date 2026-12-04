@@ -75,14 +75,16 @@ export const LandingPage = () => {
         margin: "0 auto",
         width: "calc(100% - 32px)"
       }}>
-        <div style={{
+        <div className="landing-header-pill" style={{
           background: "var(--bg-surface)",
           border: "1px solid var(--border-medium)",
           borderRadius: "var(--radius-full)",
-          padding: "10px 22px",
+          padding: "10px 18px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: "10px",
+          flexWrap: "wrap",
           boxShadow: "var(--shadow-float)"
         }}>
           {/* Brand */}
@@ -362,7 +364,7 @@ export const LandingPage = () => {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" }}>
           
           {/* TAM */}
           <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
@@ -515,7 +517,7 @@ export const LandingPage = () => {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "28px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "28px" }}>
             {/* Sliders Column */}
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <div>
@@ -601,7 +603,7 @@ export const LandingPage = () => {
                 </div>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", margin: "20px 0" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "12px", margin: "20px 0" }}>
                 <div style={{ padding: "12px", background: "var(--bg-surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--border-subtle)" }}>
                   <div style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>Upskilling Lead Time</div>
                   <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-primary)", marginTop: "2px" }}>
@@ -688,7 +690,7 @@ export const LandingPage = () => {
           </h2>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" }}>
           {NATIONAL_INITIATIVES.map((item, idx) => (
             <div key={idx} className="card-premium" style={{ padding: "24px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "10px" }}>

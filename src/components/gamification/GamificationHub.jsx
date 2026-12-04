@@ -227,7 +227,7 @@ export const GamificationHub = () => {
       </div>
 
       {/* XP Payout Matrix & Anonymized Peer Leaderboard */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 330px), 1fr))", gap: "20px" }}>
         
         {/* XP Payout Matrix */}
         <div className="glass-panel" style={{ padding: "20px" }}>

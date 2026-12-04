@@ -409,7 +409,7 @@ export const RadarSimulator = () => {
       </div>
 
       {/* Main Simulator Workspace: Canvas Display on Left, Operational Controls on Right */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(440px, 1fr))", gap: "24px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: "24px" }}>
         
         {/* Left Column: Radar Scope & Telemetry */}
         <div className="glass-panel" style={{ padding: "20px", display: "flex", flexDirection: "column", alignItems: "center" }}>

@@ -378,7 +378,7 @@ export const VideoPlayerModal = () => {
         </div>
 
         {/* Bottom Section: Lecture Notes & Interactive Feedback */}
-        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "20px", marginTop: "4px" }}>
+        <div className="grid-split-main" style={{ gap: "20px", marginTop: "4px" }}>
           
           {/* Left: Synopsis & Key Topics */}
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>

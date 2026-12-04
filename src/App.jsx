@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { AppProvider, useApp } from "./context/AppContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Sidebar } from "./components/layout/Sidebar";
@@ -35,8 +35,6 @@ import { NotificationDrawer } from "./components/modals/NotificationDrawer";
 
 const MainLayout = () => {
   const { currentView, activeTab, userRole } = useApp();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // If in Landing Page View: Show executive & market research landing page
   if (currentView === "landing") {
@@ -93,35 +91,17 @@ const MainLayout = () => {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg-canvas)" }}>
       {/* Top Navbar */}
-      <Navbar
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
-        mobileMenuOpen={mobileMenuOpen}
-        onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
-      />
+      <Navbar />
 
-      {/* Body Layout: Collapsible Sidebar + Main Content */}
-      <div className="app-body">
-        {mobileMenuOpen && (
-          <div
-            className="mobile-drawer-backdrop"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-        )}
+      {/* Horizontal Navigation Bar (Desktop & Mobile Touch-Scrollable) */}
+      <Sidebar />
 
-        <Sidebar
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
-          mobileOpen={mobileMenuOpen}
-          onCloseMobile={() => setMobileMenuOpen(false)}
-        />
-
-        <main className="app-main">
-          <div className="app-main-inner">
-            {renderActiveModule()}
-          </div>
-        </main>
-      </div>
+      {/* Full-Width Centered Content */}
+      <main className="app-main">
+        <div className="app-main-inner">
+          {renderActiveModule()}
+        </div>
+      </main>
 
       {/* Global Compliance Footer */}
       <Footer />

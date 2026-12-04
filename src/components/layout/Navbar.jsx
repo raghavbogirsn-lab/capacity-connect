@@ -11,19 +11,10 @@ import {
   Terminal,
   Sun,
   Moon,
-  LogOut,
-  Menu,
-  X,
-  PanelLeftClose,
-  PanelLeftOpen
+  LogOut
 } from "lucide-react";
 
-export const Navbar = ({
-  sidebarCollapsed,
-  onToggleSidebar,
-  mobileMenuOpen,
-  onToggleMobileMenu
-}) => {
+export const Navbar = () => {
   const {
     currentView,
     setCurrentView,
@@ -88,71 +79,47 @@ export const Navbar = ({
 
   return (
     <header className="app-navbar">
-      {/* Left: Sidebar Toggle + Clean Brand Identity */}
-      <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
-        {/* Mobile Drawer Button */}
-        <button
-          type="button"
-          onClick={onToggleMobileMenu}
-          className="icon-btn navbar-mobile-menu-btn"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+      {/* Left: Brand Identity */}
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+        <div
+          style={{
+            width: "32px",
+            height: "32px",
+            borderRadius: "9px",
+            background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
+            border: "1px solid rgba(255, 255, 255, 0.18)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
+            flexShrink: 0
+          }}
         >
-          {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-        </button>
+          <Radio size={15} color="#FFFFFF" />
+        </div>
 
-        {/* Desktop Rail Collapse Toggle */}
-        <button
-          type="button"
-          onClick={onToggleSidebar}
-          className="icon-btn"
-          title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          style={{ display: "inline-flex" }}
-        >
-          {sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-        </button>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-          <div
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          <span
             style={{
-              width: "34px",
-              height: "34px",
-              borderRadius: "10px",
-              background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.18)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
-              flexShrink: 0
+              fontSize: "0.95rem",
+              fontWeight: 800,
+              letterSpacing: "-0.025em",
+              color: "var(--text-primary)",
+              whiteSpace: "nowrap"
             }}
           >
-            <Radio size={16} color="#FFFFFF" />
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-            <span
-              style={{
-                fontSize: "0.98rem",
-                fontWeight: 800,
-                letterSpacing: "-0.025em",
-                color: "var(--text-primary)",
-                whiteSpace: "nowrap"
-              }}
-            >
-              Capacity Connect
-            </span>
-            <span
-              className="badge badge-blue navbar-brand-tag"
-              style={{ fontSize: "0.62rem", padding: "2px 8px" }}
-            >
-              MoES • IMD
-            </span>
-          </div>
+            Capacity Connect
+          </span>
+          <span
+            className="badge badge-blue navbar-brand-tag"
+            style={{ fontSize: "0.62rem", padding: "2px 8px" }}
+          >
+            MoES • IMD
+          </span>
         </div>
       </div>
 
-      {/* Center: Clean Segmented View Switcher */}
+      {/* Center: Compact View Switcher (works cleanly on mobile too) */}
       <div
         className="navbar-view-switcher"
         style={{
@@ -162,23 +129,25 @@ export const Navbar = ({
           border: "1px solid var(--border-subtle)",
           borderRadius: "var(--radius-full)",
           padding: "3px",
-          gap: "2px"
+          gap: "2px",
+          flexShrink: 0
         }}
       >
         <button
           id="navbar-view-landing-btn"
+          type="button"
           onClick={() => setCurrentView("landing")}
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "6px",
-            padding: "5px 14px",
+            gap: "5px",
+            padding: "4px 10px",
             borderRadius: "var(--radius-full)",
             border: "none",
             background: currentView === "landing" ? "var(--bg-card)" : "transparent",
             color: currentView === "landing" ? "var(--text-primary)" : "var(--text-muted)",
             boxShadow: currentView === "landing" ? "var(--shadow-subtle)" : "none",
-            fontSize: "0.76rem",
+            fontSize: "0.75rem",
             fontWeight: currentView === "landing" ? 600 : 500,
             cursor: "pointer",
             whiteSpace: "nowrap",
@@ -186,48 +155,49 @@ export const Navbar = ({
           }}
         >
           <LayoutTemplate
-            size={13}
+            size={12}
             color={currentView === "landing" ? "var(--accent-primary)" : "currentColor"}
           />
-          <span>Overview</span>
+          <span className="navbar-view-btn-label">Overview</span>
         </button>
 
         <button
           id="navbar-view-workstation-btn"
+          type="button"
           onClick={() => setCurrentView("app")}
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "6px",
-            padding: "5px 14px",
+            gap: "5px",
+            padding: "4px 10px",
             borderRadius: "var(--radius-full)",
             border: "none",
             background: currentView === "app" ? "var(--accent-primary)" : "transparent",
             color: currentView === "app" ? "#FFFFFF" : "var(--text-muted)",
             boxShadow: currentView === "app" ? "0 2px 8px rgba(37, 99, 235, 0.28)" : "none",
-            fontSize: "0.76rem",
+            fontSize: "0.75rem",
             fontWeight: currentView === "app" ? 600 : 500,
             cursor: "pointer",
             whiteSpace: "nowrap",
             transition: "all var(--transition-fast)"
           }}
         >
-          <Terminal size={13} color={currentView === "app" ? "#FFFFFF" : "currentColor"} />
-          <span>Workstation</span>
+          <Terminal size={12} color={currentView === "app" ? "#FFFFFF" : "currentColor"} />
+          <span className="navbar-view-btn-label">Suite</span>
         </button>
       </div>
 
       {/* Right: Streamlined Utilities & Profile Menu */}
-      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
         {/* Compact Network Status */}
         <button
           type="button"
           onClick={toggleNetworkState}
           className="btn btn-secondary btn-sm"
           style={{
-            padding: "5px 10px",
-            fontSize: "0.74rem",
-            height: "34px",
+            padding: "5px 9px",
+            fontSize: "0.72rem",
+            height: "32px",
             borderColor: isOnline ? "var(--border-subtle)" : "var(--accent-amber-border)"
           }}
           title="Click to simulate offline / disconnected station operations"
@@ -240,39 +210,43 @@ export const Navbar = ({
                   height: "7px",
                   borderRadius: "50%",
                   background: "var(--accent-emerald)",
-                  boxShadow: "0 0 6px var(--accent-emerald)"
+                  boxShadow: "0 0 6px var(--accent-emerald)",
+                  flexShrink: 0
                 }}
               />
-              <span style={{ color: "var(--text-secondary)", fontWeight: 600 }}>Online</span>
+              <span className="navbar-online-label" style={{ color: "var(--text-secondary)", fontWeight: 600 }}>
+                Online
+              </span>
             </>
           ) : (
             <>
               <WifiOff size={12} color="var(--accent-amber)" />
-              <span style={{ color: "var(--accent-amber)", fontWeight: 600 }}>Offline</span>
+              <span className="navbar-online-label" style={{ color: "var(--accent-amber)", fontWeight: 600 }}>
+                Offline
+              </span>
             </>
           )}
         </button>
 
         {/* Compact Streak Pill */}
         <div
-          className="mono"
+          className="mono navbar-brand-tag"
           title={`${streakDays}-day active operational streak • ${xp} XP`}
           style={{
-            display: "flex",
             alignItems: "center",
-            gap: "5px",
-            height: "34px",
+            gap: "4px",
+            height: "32px",
             background: "var(--accent-amber-subtle)",
             border: "1px solid var(--accent-amber-border)",
-            padding: "0 10px",
+            padding: "0 9px",
             borderRadius: "var(--radius-full)",
-            fontSize: "0.74rem",
+            fontSize: "0.72rem",
             fontWeight: 700,
             color: "var(--accent-amber)",
             whiteSpace: "nowrap"
           }}
         >
-          <Flame size={13} color="var(--accent-amber)" />
+          <Flame size={12} color="var(--accent-amber)" />
           <span>{streakDays}d</span>
         </div>
 
@@ -281,19 +255,19 @@ export const Navbar = ({
           type="button"
           onClick={() => setActiveModal("notificationDrawer")}
           className="icon-btn"
-          style={{ position: "relative" }}
+          style={{ position: "relative", width: "32px", height: "32px" }}
           title="View activity notifications"
           aria-label="Notifications"
         >
-          <Bell size={15} />
+          <Bell size={14} />
           {toasts.length > 0 && (
             <span
               style={{
                 position: "absolute",
                 top: "5px",
                 right: "5px",
-                width: "7px",
-                height: "7px",
+                width: "6px",
+                height: "6px",
                 background: "var(--accent-rose)",
                 borderRadius: "50%",
                 border: "1px solid var(--bg-card)"
@@ -308,13 +282,14 @@ export const Navbar = ({
           type="button"
           onClick={toggleTheme}
           className="icon-btn"
+          style={{ width: "32px", height: "32px" }}
           title={theme === "light" ? "Switch to Obsidian Dark" : "Switch to Studio Light"}
           aria-label="Toggle theme"
         >
           {theme === "light" ? (
-            <Moon size={15} color="#64748B" />
+            <Moon size={14} color="#64748B" />
           ) : (
-            <Sun size={15} color="#FBBF24" />
+            <Sun size={14} color="#FBBF24" />
           )}
         </button>
 
@@ -326,11 +301,11 @@ export const Navbar = ({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "8px",
-              height: "36px",
+              gap: "7px",
+              height: "34px",
               background: "var(--bg-card)",
               border: `1px solid ${profileOpen ? "var(--accent-primary-border)" : "var(--border-subtle)"}`,
-              padding: "3px 10px 3px 4px",
+              padding: "3px 8px 3px 4px",
               borderRadius: "var(--radius-full)",
               cursor: "pointer",
               transition: "border-color var(--transition-fast), background var(--transition-fast)"
@@ -338,15 +313,15 @@ export const Navbar = ({
           >
             <div
               style={{
-                width: "28px",
-                height: "28px",
+                width: "26px",
+                height: "26px",
                 borderRadius: "50%",
                 background: avatarGradient,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontWeight: 800,
-                fontSize: "0.7rem",
+                fontSize: "0.68rem",
                 color: "#FFFFFF",
                 flexShrink: 0
               }}
@@ -355,12 +330,13 @@ export const Navbar = ({
             </div>
 
             <span
+              className="navbar-profile-name"
               style={{
-                fontSize: "0.8rem",
+                fontSize: "0.78rem",
                 fontWeight: 600,
                 color: "var(--text-primary)",
                 whiteSpace: "nowrap",
-                maxWidth: "150px",
+                maxWidth: "140px",
                 overflow: "hidden",
                 textOverflow: "ellipsis"
               }}
@@ -368,12 +344,15 @@ export const Navbar = ({
               {displayName}
             </span>
 
-            <span className={`badge ${roleBadgeClass}`} style={{ fontSize: "0.62rem", padding: "1px 7px" }}>
+            <span
+              className={`badge ${roleBadgeClass} navbar-brand-tag`}
+              style={{ fontSize: "0.6rem", padding: "1px 6px" }}
+            >
               {roleLabel}
             </span>
 
             <ChevronDown
-              size={14}
+              size={13}
               color="var(--text-muted)"
               style={{
                 transform: profileOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -403,12 +382,15 @@ export const Navbar = ({
                     {currentUser.specialisation}
                   </div>
                 )}
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "8px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
                   <span className="badge badge-slate mono" style={{ fontSize: "0.64rem" }}>
                     {currentUser?.cadreId || "IMD-TR-2026-884"}
                   </span>
                   <span className="badge badge-blue mono" style={{ fontSize: "0.64rem" }}>
                     {xp} XP
+                  </span>
+                  <span className={`badge ${roleBadgeClass}`} style={{ fontSize: "0.64rem" }}>
+                    {roleLabel}
                   </span>
                 </div>
               </div>

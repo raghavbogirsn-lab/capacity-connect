@@ -169,7 +169,7 @@ export const QuizEngine = () => {
 
       {/* Main Content Area */}
       {!quizFinished ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: "24px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: "24px" }}>
           
           {/* Left Column: Active Question & Options */}
           <div className="glass-panel" style={{ padding: "24px" }}>

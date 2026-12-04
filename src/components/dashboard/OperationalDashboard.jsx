@@ -156,7 +156,7 @@ export const OperationalDashboard = () => {
         </div>
 
         {/* Active IMD Operational Track Selector */}
-        <div style={{ minWidth: "260px" }}>
+        <div style={{ flex: "0 1 280px", width: "100%", maxWidth: "100%" }}>
           <label
             htmlFor="operational-track-select"
             style={{
@@ -203,8 +203,8 @@ export const OperationalDashboard = () => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-          gap: "20px"
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))",
+          gap: "16px"
         }}
       >
         {/* Card 1: Readiness Index */}
@@ -342,8 +342,8 @@ export const OperationalDashboard = () => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-          gap: "24px"
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+          gap: "20px"
         }}
       >
         {/* Active Weather Hazards & Nowcasts */}
@@ -494,8 +494,8 @@ export const OperationalDashboard = () => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-          gap: "24px"
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+          gap: "20px"
         }}
       >
         {/* Duty Checklist */}
@@ -628,7 +628,7 @@ export const OperationalDashboard = () => {
             Quick Launch Modules
           </h3>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px", flex: 1 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 155px), 1fr))", gap: "14px", flex: 1 }}>
             <button
               type="button"
               onClick={() => setActiveTab("competency")}

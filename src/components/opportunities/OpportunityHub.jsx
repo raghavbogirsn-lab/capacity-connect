@@ -143,7 +143,7 @@ export const OpportunityHub = () => {
       </div>
 
       {/* Trainee Profile Matcher & Filter Sidebar */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" }}>
         
         {/* Profile Attributes Filter Panel */}
         <div className="glass-panel" style={{ padding: "20px" }}>
@@ -311,7 +311,7 @@ export const OpportunityHub = () => {
       </div>
 
       {/* Scheme Cards Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 330px), 1fr))", gap: "20px" }}>
         {filteredSchemes.map((scheme) => {
           const matched = isEligible(scheme);
 

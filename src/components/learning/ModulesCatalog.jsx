@@ -172,7 +172,7 @@ export const ModulesCatalog = () => {
       </div>
 
       {/* Modules Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "16px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 310px), 1fr))", gap: "18px" }}>
         {filteredModules.map((mod) => {
           const isDone = completedModules.includes(mod.id);
           const hasPhotos = mod.photos && mod.photos.length > 0;

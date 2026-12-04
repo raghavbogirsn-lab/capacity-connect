@@ -99,7 +99,7 @@ export const LoginModal = () => {
         {/* 3 Entity Selection Cards */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))",
           gap: "10px",
           marginBottom: "22px"
         }}>
