@@ -5,6 +5,19 @@ import { LEARNING_MODULES } from "../data/modulesData";
 import { WEATHER_SCENARIOS } from "../data/scenariosData";
 import { DEFAULT_VIDEO_LECTURES } from "../data/videoLecturesData";
 import confetti from "canvas-confetti";
+import { isSupabaseConfigured } from "../lib/supabaseClient";
+import {
+  fetchInitialWorkspaceData,
+  fetchProfileByRole,
+  updateProfileInDb,
+  upsertModuleInDb,
+  deleteModuleInDb,
+  upsertTrainerInDb,
+  deleteTrainerInDb,
+  insertLectureInDb,
+  deleteLectureInDb,
+  insertLectureFeedbackInDb
+} from "../lib/supabaseSync";
 
 // Default IMD Meteorological Trainer Cadre Faculty
 export const DEFAULT_TRAINERS = [
@@ -118,13 +131,20 @@ export const AppProvider = ({ children }) => {
 
   const setUserRole = (role) => {
     setUserRoleState(role);
-    setCurrentUser(DEFAULT_USERS[role] || DEFAULT_USERS.trainee);
+    const fallbackProfile = DEFAULT_USERS[role] || DEFAULT_USERS.trainee;
+    setCurrentUser(fallbackProfile);
     localStorage.setItem("cc_user_role", role);
+    if (isSupabaseConfigured && isOnline) {
+      fetchProfileByRole(role).then((profileData) => {
+        if (profileData) applyProfileSnapshot(profileData);
+      });
+    }
   };
 
   const handleLogin = (role, customData = {}) => {
+    const baseProfile = DEFAULT_USERS[role] || DEFAULT_USERS.trainee;
     const userProfile = {
-      ...(DEFAULT_USERS[role] || DEFAULT_USERS.trainee),
+      ...baseProfile,
       ...customData
     };
     setUserRoleState(role);
@@ -132,6 +152,23 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem("cc_user_role", role);
     setCurrentView("app");
     setActiveTab("dashboard");
+
+    if (isSupabaseConfigured && isOnline) {
+      fetchProfileByRole(role).then((profileData) => {
+        if (profileData) {
+          const mergedUser = { ...profileData.user, ...customData };
+          applyProfileSnapshot({ ...profileData, user: mergedUser });
+          if (Object.keys(customData).length > 0) {
+            updateProfileInDb(mergedUser.id, {
+              name: mergedUser.name,
+              station: mergedUser.station,
+              specialisation: mergedUser.specialisation
+            });
+          }
+        }
+      });
+    }
+
     addToast(
       "Authenticated Successfully",
       `Logged in as ${userProfile.name} (${userProfile.badgeLabel}). Welcome to your dedicated workstation.`,
@@ -148,7 +185,7 @@ export const AppProvider = ({ children }) => {
     );
   };
 
-  const [selectedRoleTrackId, setSelectedRoleTrackId] = useState("nowcasting_forecaster");
+  const [selectedRoleTrackId, setSelectedRoleTrackIdState] = useState("nowcasting_forecaster");
   
   // User Profile & Gamification
   const [xp, setXp] = useState(470);
@@ -164,6 +201,28 @@ export const AppProvider = ({ children }) => {
 
   // Competency Scores across 12 nodes
   const [competencyScores, setCompetencyScores] = useState({ ...DEFAULT_TRAINEE_SCORES });
+  const [dbConnected, setDbConnected] = useState(isSupabaseConfigured);
+
+  const applyProfileSnapshot = (profileData) => {
+    if (!profileData) return;
+    if (profileData.user) setCurrentUser(profileData.user);
+    if (profileData.selectedRoleTrackId) setSelectedRoleTrackIdState(profileData.selectedRoleTrackId);
+    if (typeof profileData.xp === "number") setXp(profileData.xp);
+    if (typeof profileData.streakDays === "number") setStreakDays(profileData.streakDays);
+    if (Array.isArray(profileData.completedModules)) setCompletedModules(profileData.completedModules);
+    if (Array.isArray(profileData.completedScenarios)) setCompletedScenarios(profileData.completedScenarios);
+    if (Array.isArray(profileData.unlockedBadges)) setUnlockedBadges(profileData.unlockedBadges);
+    if (profileData.competencyScores && Object.keys(profileData.competencyScores).length > 0) {
+      setCompetencyScores(profileData.competencyScores);
+    }
+  };
+
+  const setSelectedRoleTrackId = (trackId) => {
+    setSelectedRoleTrackIdState(trackId);
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, { selectedRoleTrackId: trackId });
+    }
+  };
 
   // Network State & Offline PWA Simulator
   const [isOnline, setIsOnline] = useState(true);
@@ -253,6 +312,28 @@ export const AppProvider = ({ children }) => {
 
   const [activeLectureData, setActiveLectureData] = useState(null);
 
+  // Hydrate workspace tables from isolated Capacity Connect Supabase database on mount
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    fetchInitialWorkspaceData(userRole)
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.modules) setModulesList(data.modules);
+        if (data.trainers) setTrainersList(data.trainers);
+        if (data.lectures) setVideoLectures(data.lectures);
+        if (data.profile) applyProfileSnapshot(data.profile);
+        setDbConnected(true);
+      })
+      .catch((err) => {
+        console.warn("Supabase initial hydration fell back to local cache:", err);
+        if (active) setDbConnected(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Handler: Add Video Lecture (Trainer & Admin)
   const handleAddVideoLecture = (newLecture) => {
     const generatedId = newLecture.id || `lec_${Date.now()}`;
@@ -267,6 +348,9 @@ export const AppProvider = ({ children }) => {
       feedbacks: []
     };
     setVideoLectures((prev) => [finalized, ...prev]);
+    if (isSupabaseConfigured && isOnline) {
+      insertLectureInDb(finalized);
+    }
     addToast(
       "Video Lecture Uploaded",
       `"${finalized.title}" is now available in the Module ${finalized.moduleId} classroom.`,
@@ -280,6 +364,9 @@ export const AppProvider = ({ children }) => {
     setVideoLectures((prev) => prev.filter((l) => l.id !== lectureId));
     if (activeLectureData?.id === lectureId) {
       setActiveLectureData(null);
+    }
+    if (isSupabaseConfigured && isOnline) {
+      deleteLectureInDb(lectureId);
     }
     addToast("Video Lecture Removed", "The lecture video has been deleted from curriculum.", "info");
   };
@@ -296,33 +383,21 @@ export const AppProvider = ({ children }) => {
       comment: feedbackData.comment
     };
 
+    const targetLecture = videoLectures.find((l) => l.id === lectureId);
+    const nextFeedbacks = [newFeedback, ...(targetLecture?.feedbacks || [])];
+    const nextTotal = nextFeedbacks.reduce((sum, f) => sum + f.rating, 0);
+    const nextAvg = Number((nextTotal / nextFeedbacks.length).toFixed(1));
+
     setVideoLectures((prev) =>
-      prev.map((lec) => {
-        if (lec.id === lectureId) {
-          const updatedFeedbacks = [newFeedback, ...(lec.feedbacks || [])];
-          const totalRating = updatedFeedbacks.reduce((sum, f) => sum + f.rating, 0);
-          const newAvg = (totalRating / updatedFeedbacks.length).toFixed(1);
-          return {
-            ...lec,
-            feedbacks: updatedFeedbacks,
-            avgRating: Number(newAvg)
-          };
-        }
-        return lec;
-      })
+      prev.map((lec) => (lec.id === lectureId ? { ...lec, feedbacks: nextFeedbacks, avgRating: nextAvg } : lec))
     );
 
     if (activeLectureData?.id === lectureId) {
-      setActiveLectureData((prev) => {
-        if (!prev) return prev;
-        const updatedFeedbacks = [newFeedback, ...(prev.feedbacks || [])];
-        const totalRating = updatedFeedbacks.reduce((sum, f) => sum + f.rating, 0);
-        return {
-          ...prev,
-          feedbacks: updatedFeedbacks,
-          avgRating: Number((totalRating / updatedFeedbacks.length).toFixed(1))
-        };
-      });
+      setActiveLectureData((prev) => (prev ? { ...prev, feedbacks: nextFeedbacks, avgRating: nextAvg } : prev));
+    }
+
+    if (isSupabaseConfigured && isOnline) {
+      insertLectureFeedbackInDb(lectureId, newFeedback, nextAvg);
     }
 
     addToast(
@@ -344,6 +419,9 @@ export const AppProvider = ({ children }) => {
     };
 
     setTrainersList((prev) => [finalizedTrainer, ...prev]);
+    if (isSupabaseConfigured && isOnline) {
+      upsertTrainerInDb(finalizedTrainer);
+    }
     addToast(
       "Trainer Added Successfully",
       `"${finalizedTrainer.name}" registered as ${finalizedTrainer.designation} (${finalizedTrainer.specialisation}).`,
@@ -355,6 +433,9 @@ export const AppProvider = ({ children }) => {
   // Handler: Delete Trainer
   const handleDeleteTrainer = (trainerId) => {
     setTrainersList((prev) => prev.filter((t) => t.id !== trainerId));
+    if (isSupabaseConfigured && isOnline) {
+      deleteTrainerInDb(trainerId);
+    }
     addToast("Trainer Removed", "Trainer faculty has been de-registered.", "info");
   };
 
@@ -458,28 +539,36 @@ export const AppProvider = ({ children }) => {
     setXp(newXp);
 
     // Boost matching competency
-    setCompetencyScores((prev) => {
-      const updated = { ...prev };
-      if (moduleId === "M05") updated.dwr_operation = Math.min(100, (updated.dwr_operation || 50) + 12);
-      if (moduleId === "M07") updated.severe_storms_nowcasting = Math.min(100, (updated.severe_storms_nowcasting || 44) + 16);
-      if (moduleId === "M08") updated.cyclone_forecasting = Math.min(100, (updated.cyclone_forecasting || 50) + 15);
-      if (moduleId === "M11") updated.specialized_science = Math.min(100, (updated.specialized_science || 56) + 14);
-      if (moduleId === "M15") updated.warning_communication = Math.min(100, (updated.warning_communication || 58) + 10);
-      return updated;
-    });
+    const updatedScores = { ...competencyScores };
+    if (moduleId === "M05") updatedScores.dwr_operation = Math.min(100, (updatedScores.dwr_operation || 50) + 12);
+    if (moduleId === "M07") updatedScores.severe_storms_nowcasting = Math.min(100, (updatedScores.severe_storms_nowcasting || 44) + 16);
+    if (moduleId === "M08") updatedScores.cyclone_forecasting = Math.min(100, (updatedScores.cyclone_forecasting || 50) + 15);
+    if (moduleId === "M11") updatedScores.specialized_science = Math.min(100, (updatedScores.specialized_science || 56) + 14);
+    if (moduleId === "M15") updatedScores.warning_communication = Math.min(100, (updatedScores.warning_communication || 58) + 10);
+    setCompetencyScores(updatedScores);
+
+    // Check Badges
+    let nextBadges = unlockedBadges;
+    if (newCompleted.length >= 5 && !unlockedBadges.includes("badge_weather_knowledge_pro")) {
+      nextBadges = [...unlockedBadges, "badge_weather_knowledge_pro"];
+      setUnlockedBadges(nextBadges);
+      addToast("New Badge Earned!", "Unlocked: Weather Knowledge Pro Badge", "success");
+      confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
+    }
 
     if (!isOnline) {
       setOfflineSyncQueue((q) => [...q, { type: "MODULE_COMPLETE", moduleId, timestamp: Date.now() }]);
       addToast("Progress Saved Locally", `Module ${moduleId} marked complete. +${addedXp} XP queued for sync.`, "warning");
     } else {
+      if (isSupabaseConfigured) {
+        updateProfileInDb(currentUser?.id, {
+          completedModules: newCompleted,
+          xp: newXp,
+          competencyScores: updatedScores,
+          unlockedBadges: nextBadges
+        });
+      }
       addToast("Module Completed!", `+${addedXp} XP / Learning Points awarded for ${mod?.title || moduleId}`, "success");
-    }
-
-    // Check Badges
-    if (newCompleted.length >= 5 && !unlockedBadges.includes("badge_weather_knowledge_pro")) {
-      setUnlockedBadges((b) => [...b, "badge_weather_knowledge_pro"]);
-      addToast("New Badge Earned!", "Unlocked: Weather Knowledge Pro Badge", "success");
-      confetti({ particleCount: 60, spread: 60, origin: { y: 0.6 } });
     }
   };
 
@@ -488,7 +577,11 @@ export const AppProvider = ({ children }) => {
     const mod = modulesList.find((m) => m.id === moduleId);
     const modTitle = mod?.title || moduleId;
 
-    setCompletedModules((prev) => prev.filter((id) => id !== moduleId));
+    const nextCompleted = completedModules.filter((id) => id !== moduleId);
+    setCompletedModules(nextCompleted);
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, { completedModules: nextCompleted });
+    }
 
     addToast(
       "Module Restarted",
@@ -517,6 +610,9 @@ export const AppProvider = ({ children }) => {
     };
 
     setModulesList((prev) => [finalizedMod, ...prev]);
+    if (isSupabaseConfigured && isOnline) {
+      upsertModuleInDb(finalizedMod, modulesList.length + 1);
+    }
     addToast(
       "Module Uploaded",
       `"${finalizedMod.title}" successfully added to the curriculum catalog.`,
@@ -527,9 +623,15 @@ export const AppProvider = ({ children }) => {
 
   // Update existing module (Trainer / Admin)
   const handleUpdateModule = (updatedMod) => {
-    setModulesList((prev) => 
-      prev.map((mod) => (mod.id === updatedMod.id ? { ...mod, ...updatedMod } : mod))
+    const existing = modulesList.find((m) => m.id === updatedMod.id);
+    const merged = existing ? { ...existing, ...updatedMod } : updatedMod;
+    setModulesList((prev) =>
+      prev.map((mod) => (mod.id === updatedMod.id ? merged : mod))
     );
+    if (isSupabaseConfigured && isOnline) {
+      const idx = modulesList.findIndex((m) => m.id === updatedMod.id);
+      upsertModuleInDb(merged, idx >= 0 ? idx + 1 : 100);
+    }
     addToast(
       "Module Updated",
       `Changes to "${updatedMod.title}" successfully saved.`,
@@ -540,7 +642,12 @@ export const AppProvider = ({ children }) => {
   // Delete module (Trainer / Admin)
   const handleDeleteModule = (moduleId) => {
     setModulesList((prev) => prev.filter((m) => m.id !== moduleId));
-    setCompletedModules((prev) => prev.filter((id) => id !== moduleId));
+    const nextCompleted = completedModules.filter((id) => id !== moduleId);
+    setCompletedModules(nextCompleted);
+    if (isSupabaseConfigured && isOnline) {
+      deleteModuleInDb(moduleId);
+      updateProfileInDb(currentUser?.id, { completedModules: nextCompleted });
+    }
     addToast(
       "Module Removed",
       `Module ${moduleId} has been deleted from the curriculum.`,
@@ -550,27 +657,41 @@ export const AppProvider = ({ children }) => {
 
   // Complete a Scenario
   const handleCompleteScenario = (scenarioId, accuracyScore = 100) => {
-    if (!completedScenarios.includes(scenarioId)) {
-      setCompletedScenarios((prev) => [...prev, scenarioId]);
-    }
+    const nextScenarios = completedScenarios.includes(scenarioId)
+      ? completedScenarios
+      : [...completedScenarios, scenarioId];
+    setCompletedScenarios(nextScenarios);
 
     const addedXp = 100;
-    setXp((prev) => prev + addedXp);
+    const nextXp = xp + addedXp;
+    setXp(nextXp);
 
     // Update relevant competencies
-    setCompetencyScores((prev) => ({
-      ...prev,
-      stress_decision_making: Math.min(100, prev.stress_decision_making + 12),
-      severe_storms_nowcasting: Math.min(100, prev.severe_storms_nowcasting + 10)
-    }));
+    const nextScores = {
+      ...competencyScores,
+      stress_decision_making: Math.min(100, (competencyScores.stress_decision_making || 48) + 12),
+      severe_storms_nowcasting: Math.min(100, (competencyScores.severe_storms_nowcasting || 44) + 10)
+    };
+    setCompetencyScores(nextScores);
 
     addToast("Scenario Completed!", `Scenario finalized with high accuracy! +${addedXp} XP / Learning Points.`, "success");
     confetti({ particleCount: 80, spread: 70, origin: { y: 0.5 } });
 
     // Check Scenario Specialist badge
-    if (completedScenarios.length + 1 >= 3 && !unlockedBadges.includes("badge_scenario_specialist")) {
-      setUnlockedBadges((b) => [...b, "badge_scenario_specialist"]);
+    let nextBadges = unlockedBadges;
+    if (nextScenarios.length >= 3 && !unlockedBadges.includes("badge_scenario_specialist")) {
+      nextBadges = [...unlockedBadges, "badge_scenario_specialist"];
+      setUnlockedBadges(nextBadges);
       addToast("Badge Unlocked!", "You earned the Scenario Specialist Badge!", "success");
+    }
+
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, {
+        completedScenarios: nextScenarios,
+        xp: nextXp,
+        competencyScores: nextScores,
+        unlockedBadges: nextBadges
+      });
     }
   };
 
@@ -581,14 +702,16 @@ export const AppProvider = ({ children }) => {
       earnedXp += 25; // perfect quiz bonus
     }
 
-    setXp((prev) => prev + earnedXp);
+    const nextXp = xp + earnedXp;
+    setXp(nextXp);
 
     // Update radar & DWR competencies
-    setCompetencyScores((prev) => ({
-      ...prev,
-      dwr_operation: Math.min(100, prev.dwr_operation + 15),
-      severe_storms_nowcasting: Math.min(100, prev.severe_storms_nowcasting + 12)
-    }));
+    const nextScores = {
+      ...competencyScores,
+      dwr_operation: Math.min(100, (competencyScores.dwr_operation || 52) + 15),
+      severe_storms_nowcasting: Math.min(100, (competencyScores.severe_storms_nowcasting || 44) + 12)
+    };
+    setCompetencyScores(nextScores);
 
     addToast(
       "Assessment Finalized!",
@@ -597,24 +720,42 @@ export const AppProvider = ({ children }) => {
     );
 
     // Unlock Quiz Ace if >= 90%
+    let nextBadges = unlockedBadges;
     if (scorePercent >= 90 && !unlockedBadges.includes("badge_quiz_ace")) {
-      setUnlockedBadges((b) => [...b, "badge_quiz_ace"]);
+      nextBadges = [...unlockedBadges, "badge_quiz_ace"];
+      setUnlockedBadges(nextBadges);
       addToast("Elite Achievement!", "Unlocked Badge: Quiz Ace (90%+ Accuracy)", "success");
       confetti({ particleCount: 100, spread: 80, origin: { y: 0.5 } });
+    }
+
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, {
+        xp: nextXp,
+        competencyScores: nextScores,
+        unlockedBadges: nextBadges
+      });
     }
   };
 
   // Trainer / Evaluator What-If Competency Adjuster
   const updateCompetencyScore = (key, value) => {
-    setCompetencyScores((prev) => ({
-      ...prev,
+    const nextScores = {
+      ...competencyScores,
       [key]: Math.max(0, Math.min(100, Number(value)))
-    }));
+    };
+    setCompetencyScores(nextScores);
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, { competencyScores: nextScores });
+    }
   };
 
   // Reset to default baseline
   const resetCompetencyScores = () => {
-    setCompetencyScores({ ...DEFAULT_TRAINEE_SCORES });
+    const baseline = { ...DEFAULT_TRAINEE_SCORES };
+    setCompetencyScores(baseline);
+    if (isSupabaseConfigured && isOnline) {
+      updateProfileInDb(currentUser?.id, { competencyScores: baseline });
+    }
     addToast("Competency Reset", "Restored standard baseline trainee assessment values.", "info");
   };
 
@@ -648,6 +789,7 @@ export const AppProvider = ({ children }) => {
         readinessScore,
         vectorRatios,
         isOnline,
+        dbConnected,
         toggleNetworkState,
         offlineSyncQueue,
         toasts,
