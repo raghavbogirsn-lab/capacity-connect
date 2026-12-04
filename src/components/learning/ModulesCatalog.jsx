@@ -175,8 +175,10 @@ export const ModulesCatalog = () => {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 310px), 1fr))", gap: "18px" }}>
         {filteredModules.map((mod) => {
           const isDone = completedModules.includes(mod.id);
-          const hasPhotos = mod.photos && mod.photos.length > 0;
-          const hasFiles = mod.attachments && mod.attachments.length > 0;
+          const photosArr = Array.isArray(mod.photos) ? mod.photos : [];
+          const attachmentsArr = Array.isArray(mod.attachments) ? mod.attachments : [];
+          const hasPhotos = photosArr.length > 0;
+          const hasFiles = attachmentsArr.length > 0;
 
           return (
             <div
@@ -200,12 +202,12 @@ export const ModulesCatalog = () => {
                     </span>
                     {hasPhotos && (
                       <span className="badge badge-cyan" style={{ fontSize: "0.6rem", padding: "1px 6px" }}>
-                        <ImageIcon size={10} /> {mod.photos.length}
+                        <ImageIcon size={10} /> {photosArr.length}
                       </span>
                     )}
                     {hasFiles && (
                       <span className="badge badge-emerald" style={{ fontSize: "0.6rem", padding: "1px 6px" }}>
-                        <Paperclip size={10} /> {mod.attachments.length}
+                        <Paperclip size={10} /> {attachmentsArr.length}
                       </span>
                     )}
                   </div>
@@ -280,7 +282,7 @@ export const ModulesCatalog = () => {
                   >
                     <span style={{ display: "flex", alignItems: "center", gap: "6px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       <Paperclip size={13} style={{ flexShrink: 0 }} />
-                      <span>{mod.attachments.length} PDF / SOP Attached: {mod.attachments[0]?.name}</span>
+                      <span>{attachmentsArr.length} PDF / SOP Attached: {attachmentsArr[0]?.name}</span>
                     </span>
                     <ArrowRight size={13} style={{ flexShrink: 0 }} />
                   </button>

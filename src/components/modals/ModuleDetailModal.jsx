@@ -30,14 +30,18 @@ export const ModuleDetailModal = () => {
   } = useApp();
 
   const [previewPhoto, setPreviewPhoto] = useState(null);
+  const [previewDoc, setPreviewDoc] = useState(null);
 
   if (activeModal !== "moduleDetail" || !activeModuleData) return null;
 
   const currentModule = modulesList?.find((m) => m.id === activeModuleData.id) || activeModuleData;
+  const photosList = Array.isArray(currentModule.photos) ? currentModule.photos : [];
+  const attachmentsList = Array.isArray(currentModule.attachments) ? currentModule.attachments : [];
+  const syllabusList = Array.isArray(currentModule.syllabus) ? currentModule.syllabus : [];
   const isCompleted = completedModules.includes(currentModule.id);
   const isInstructorOrAdmin = userRole === "trainer" || userRole === "admin";
-  const hasPhotos = currentModule.photos && currentModule.photos.length > 0;
-  const hasAttachments = currentModule.attachments && currentModule.attachments.length > 0;
+  const hasPhotos = photosList.length > 0;
+  const hasAttachments = attachmentsList.length > 0;
 
   const formatFileSize = (bytes) => {
     if (!bytes || bytes === 0) return "0 KB";
@@ -61,8 +65,8 @@ export const ModuleDetailModal = () => {
               <span className="mono badge badge-slate">{currentModule.id}</span>
               <span className="badge badge-cyan">{currentModule.category}</span>
               <span className="badge badge-emerald">+{currentModule.xpReward || 50} XP</span>
-              {hasPhotos && <span className="badge badge-cyan"><ImageIcon size={10} /> {currentModule.photos.length} Photos</span>}
-              {hasAttachments && <span className="badge badge-emerald"><Paperclip size={10} /> {currentModule.attachments.length} Files</span>}
+              {hasPhotos && <span className="badge badge-cyan"><ImageIcon size={10} /> {photosList.length} Photos</span>}
+              {hasAttachments && <span className="badge badge-emerald"><Paperclip size={10} /> {attachmentsList.length} Files</span>}
             </div>
             <h2 style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--text-primary)" }}>
               {currentModule.title}
@@ -110,7 +114,7 @@ export const ModuleDetailModal = () => {
             CURRICULUM TOPICS & PRACTICAL LABS
           </h4>
           <ul style={{ fontSize: "0.78rem", color: "var(--text-secondary)", paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px" }}>
-            {(currentModule.syllabus || []).map((item, idx) => (
+            {syllabusList.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
           </ul>
@@ -121,14 +125,14 @@ export const ModuleDetailModal = () => {
           <div style={{ marginBottom: "16px" }}>
             <h4 style={{ fontSize: "0.825rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <ImageIcon size={14} color="var(--accent-primary)" />
-              <span>OPERATIONAL RADAR IMAGERY & CHARTS ({currentModule.photos.length})</span>
+              <span>OPERATIONAL RADAR IMAGERY & CHARTS ({photosList.length})</span>
             </h4>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: "10px" }}>
-              {currentModule.photos.map((photo) => {
-                const photoSrc = photo.url || photo.dataUrl;
+              {photosList.map((photo, idx) => {
+                const photoSrc = photo?.url || photo?.dataUrl;
                 return (
                 <div
-                  key={photo.id}
+                  key={photo?.id || idx}
                   onClick={() => setPreviewPhoto(photo)}
                   style={{
                     borderRadius: "var(--radius-md)",
@@ -166,12 +170,13 @@ export const ModuleDetailModal = () => {
           <div style={{ marginBottom: "16px" }}>
             <h4 style={{ fontSize: "0.825rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Paperclip size={14} color="var(--accent-emerald)" />
-              <span>ATTACHED SOP DOCUMENTS & MANUALS ({currentModule.attachments.length})</span>
+              <span>ATTACHED SOP DOCUMENTS & MANUALS ({attachmentsList.length})</span>
             </h4>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              {currentModule.attachments.map((file, idx) => {
+              {attachmentsList.map((file, idx) => {
                 const fileSrc = file?.url || file?.dataUrl;
                 const fileName = file?.name || `Document_${idx + 1}`;
+                const isPdf = (file?.type || "").toLowerCase().includes("pdf") || fileName.toLowerCase().endsWith(".pdf");
                 const downloadHref = fileSrc && !fileSrc.startsWith("data:")
                   ? `${fileSrc}${fileSrc.includes("?") ? "&" : "?"}download=${encodeURIComponent(fileName)}`
                   : fileSrc;
@@ -199,16 +204,28 @@ export const ModuleDetailModal = () => {
 
                   {fileSrc && (
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
-                      <a
-                        href={fileSrc}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary btn-sm"
-                        style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
-                      >
-                        <ExternalLink size={12} />
-                        <span>View</span>
-                      </a>
+                      {isPdf ? (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewDoc({ name: fileName, src: fileSrc, downloadHref })}
+                          className="btn btn-secondary btn-sm"
+                          style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
+                        >
+                          <ExternalLink size={12} />
+                          <span>View PDF</span>
+                        </button>
+                      ) : (
+                        <a
+                          href={fileSrc}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-secondary btn-sm"
+                          style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
+                        >
+                          <ExternalLink size={12} />
+                          <span>View</span>
+                        </a>
+                      )}
                       <a
                         href={downloadHref}
                         download={fileName}
@@ -300,6 +317,98 @@ export const ModuleDetailModal = () => {
             </button>
           </div>
         </div>
+
+        {/* In-App PDF Document Viewer Overlay (works on Desktop & Android) */}
+        {previewDoc && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0, 0, 0, 0.85)",
+              zIndex: 2000,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "16px"
+            }}
+            onClick={() => setPreviewDoc(null)}
+          >
+            <div
+              style={{
+                width: "100%",
+                maxWidth: "920px",
+                height: "88vh",
+                background: "var(--bg-surface)",
+                border: "1px solid var(--border-medium)",
+                borderRadius: "var(--radius-lg)",
+                display: "flex",
+                flexDirection: "column",
+                overflow: "hidden",
+                boxShadow: "var(--shadow-float)"
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  padding: "12px 16px",
+                  borderBottom: "1px solid var(--border-subtle)",
+                  flexWrap: "wrap"
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
+                  <FileText size={16} color="var(--accent-primary)" style={{ flexShrink: 0 }} />
+                  <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {previewDoc.name}
+                  </span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+                  <a
+                    href={previewDoc.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm"
+                    style={{ fontSize: "0.74rem", padding: "5px 10px" }}
+                  >
+                    <ExternalLink size={12} />
+                    <span>Open Raw</span>
+                  </a>
+                  <a
+                    href={previewDoc.downloadHref}
+                    download={previewDoc.name}
+                    className="btn btn-primary btn-sm"
+                    style={{ fontSize: "0.74rem", padding: "5px 10px" }}
+                  >
+                    <Download size={12} />
+                    <span>Download</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDoc(null)}
+                    className="btn btn-secondary btn-sm"
+                    style={{ fontSize: "0.74rem", padding: "5px 10px" }}
+                  >
+                    <X size={13} />
+                    <span>Close</span>
+                  </button>
+                </div>
+              </div>
+              <iframe
+                title={previewDoc.name}
+                src={
+                  previewDoc.src.startsWith("http")
+                    ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(previewDoc.src)}`
+                    : previewDoc.src
+                }
+                style={{ width: "100%", flex: 1, border: "none", background: "#FFFFFF" }}
+              />
+            </div>
+          </div>
+        )}
 
         {/* Full Image Preview Overlay */}
         {previewPhoto && (

@@ -257,7 +257,18 @@ export const AppProvider = ({ children }) => {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map((m) => ({
+            ...m,
+            syllabus: Array.isArray(m?.syllabus) ? m.syllabus : [],
+            attachments: Array.isArray(m?.attachments)
+              ? m.attachments.filter((a) => a && (a.url || (a.dataUrl && a.dataUrl.length < 500000)))
+              : [],
+            photos: Array.isArray(m?.photos)
+              ? m.photos.filter((p) => p && (p.url || (p.dataUrl && p.dataUrl.length < 500000)))
+              : []
+          }));
+        }
       } catch (e) {
         console.error("Failed to parse saved custom modules", e);
       }
