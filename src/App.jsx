@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Component } from "react";
 import { AppProvider, useApp } from "./context/AppContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Sidebar } from "./components/layout/Sidebar";
@@ -120,10 +120,56 @@ const MainLayout = () => {
   );
 };
 
+class AppErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, errorMessage: "" };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, errorMessage: error?.message || "Unexpected rendering error" };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "24px",
+          background: "var(--bg-canvas)",
+          color: "var(--text-primary)"
+        }}>
+          <div className="card-premium" style={{ maxWidth: "460px", padding: "28px", textAlign: "center" }}>
+            <h2 style={{ fontSize: "1.2rem", fontWeight: 800, marginBottom: "8px" }}>
+              Display Recovery
+            </h2>
+            <p style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginBottom: "18px" }}>
+              {this.state.errorMessage}
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => window.location.reload()}
+            >
+              Reload Application
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <AppProvider>
-      <MainLayout />
-    </AppProvider>
+    <AppErrorBoundary>
+      <AppProvider>
+        <MainLayout />
+      </AppProvider>
+    </AppErrorBoundary>
   );
 }

@@ -11,6 +11,7 @@ import {
   Edit3,
   Paperclip,
   Image as ImageIcon,
+  FileText,
   Download,
   ExternalLink
 } from "lucide-react";
@@ -168,11 +169,15 @@ export const ModuleDetailModal = () => {
               <span>ATTACHED SOP DOCUMENTS & MANUALS ({currentModule.attachments.length})</span>
             </h4>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              {currentModule.attachments.map((file) => {
-                const fileSrc = file.url || file.dataUrl;
+              {currentModule.attachments.map((file, idx) => {
+                const fileSrc = file?.url || file?.dataUrl;
+                const fileName = file?.name || `Document_${idx + 1}`;
+                const downloadHref = fileSrc && !fileSrc.startsWith("data:")
+                  ? `${fileSrc}${fileSrc.includes("?") ? "&" : "?"}download=${encodeURIComponent(fileName)}`
+                  : fileSrc;
                 return (
                 <div
-                  key={file.id}
+                  key={file?.id || idx}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -188,8 +193,8 @@ export const ModuleDetailModal = () => {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", overflow: "hidden", minWidth: 0, flex: 1 }}>
                     <FileText size={15} color="var(--accent-primary)" style={{ flexShrink: 0 }} />
-                    <span style={{ fontWeight: 600, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{file.name}</span>
-                    <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-muted)", flexShrink: 0 }}>({formatFileSize(file.size)})</span>
+                    <span style={{ fontWeight: 600, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileName}</span>
+                    <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-muted)", flexShrink: 0 }}>({formatFileSize(file?.size)})</span>
                   </div>
 
                   {fileSrc && (
@@ -205,8 +210,8 @@ export const ModuleDetailModal = () => {
                         <span>View</span>
                       </a>
                       <a
-                        href={fileSrc}
-                        download={file.name}
+                        href={downloadHref}
+                        download={fileName}
                         className="btn btn-primary btn-sm"
                         style={{ padding: "4px 10px", fontSize: "0.72rem", gap: "4px" }}
                       >
