@@ -369,8 +369,8 @@ export const RadarSimulator = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-amber">60 FPS CANVAS SIMULATOR</span>
             <span className="badge badge-cyan">IMD DWR PROTOCOL</span>
           </div>
@@ -383,12 +383,14 @@ export const RadarSimulator = () => {
         </div>
 
         {/* 4 Emergency Scenarios Selector */}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", width: "100%", maxWidth: "420px" }}>
           <label style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>ACTIVE SCENARIO:</label>
           <select
             value={activeScenarioIdx}
             onChange={(e) => setActiveScenarioIdx(Number(e.target.value))}
             style={{
+              width: "100%",
+              maxWidth: "100%",
               background: "var(--bg-card-inset)",
               color: "var(--text-primary)",
               border: "1px solid var(--border-medium)",
@@ -517,8 +519,8 @@ export const RadarSimulator = () => {
           </div>
 
           {/* Time-lapse Playback Bar & RHI Cut Button */}
-          <div style={{ width: "100%", marginTop: "16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ width: "100%", marginTop: "16px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
                 className="btn btn-secondary btn-sm"
