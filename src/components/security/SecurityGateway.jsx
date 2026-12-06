@@ -228,11 +228,11 @@ export const SecurityGateway = () => {
               </div>
               <div className="mono" style={{
                 padding: "8px 10px",
-                background: "rgba(0, 0, 0, 0.5)",
+                background: "var(--bg-card-inset)",
                 border: "1px solid var(--border-cyan)",
                 borderRadius: "var(--radius-sm)",
                 fontSize: "0.68rem",
-                color: "#38BDF8",
+                color: "var(--accent-primary)",
                 wordBreak: "break-all"
               }}>
                 {generatedToken}
@@ -288,7 +288,7 @@ export const SecurityGateway = () => {
             </div>
             <div>
               <div style={{ fontSize: "0.68rem", color: "var(--text-muted)" }}>CACHED MODULE ASSETS</div>
-              <div className="mono" style={{ fontSize: "1.1rem", fontWeight: 700, color: "#38BDF8" }}>
+              <div className="mono" style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--accent-primary)" }}>
                 22 of 22 Available
               </div>
             </div>

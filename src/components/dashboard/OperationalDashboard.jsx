@@ -49,11 +49,11 @@ export const OperationalDashboard = () => {
     const r = center - 8;
 
     const render = () => {
-      ctx.fillStyle = "#080D1A";
+      ctx.fillStyle = "#142724";
       ctx.fillRect(0, 0, size, size);
 
       // Range rings
-      ctx.strokeStyle = "rgba(59, 130, 246, 0.22)";
+      ctx.strokeStyle = "rgba(85, 184, 154, 0.28)";
       ctx.lineWidth = 1;
       [0.33, 0.66, 1].forEach((step) => {
         ctx.beginPath();
@@ -67,14 +67,14 @@ export const OperationalDashboard = () => {
       ctx.lineTo(center, size - 8);
       ctx.moveTo(8, center);
       ctx.lineTo(size - 8, center);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.strokeStyle = "rgba(184, 227, 213, 0.14)";
       ctx.stroke();
 
       // Simulated severe storm convective core
       const grad = ctx.createRadialGradient(center + 28, center - 24, 2, center + 28, center - 24, 30);
       grad.addColorStop(0, "rgba(244, 63, 94, 0.92)");
       grad.addColorStop(0.5, "rgba(245, 158, 11, 0.72)");
-      grad.addColorStop(1, "rgba(16, 185, 129, 0)");
+      grad.addColorStop(1, "rgba(85, 184, 154, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(center + 28, center - 24, 30, 0, Math.PI * 2);
@@ -89,12 +89,12 @@ export const OperationalDashboard = () => {
       ctx.beginPath();
       ctx.moveTo(center, center);
       ctx.lineTo(sx, sy);
-      ctx.strokeStyle = "#38BDF8";
+      ctx.strokeStyle = "#55B89A";
       ctx.lineWidth = 1.8;
       ctx.stroke();
 
       // Center pedestal
-      ctx.fillStyle = "#38BDF8";
+      ctx.fillStyle = "#E9F7F2";
       ctx.beginPath();
       ctx.arc(center, center, 3, 0, Math.PI * 2);
       ctx.fill();
@@ -207,13 +207,13 @@ export const OperationalDashboard = () => {
           gap: "16px"
         }}
       >
-        {/* Card 1: Readiness Index */}
-        <div className="card-premium" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "14px" }}>
+        {/* Card 1: Readiness Index (Featured Deep-Teal Card matching reference) */}
+        <div className="card-teal-featured" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "#B8E3D5", textTransform: "uppercase", letterSpacing: "0.05em" }}>
               Readiness Index
             </span>
-            <span className="badge badge-emerald">FRAC</span>
+            <span className="badge" style={{ background: "rgba(233, 247, 242, 0.16)", color: "#E9F7F2", border: "1px solid rgba(184, 227, 213, 0.35)" }}>FRAC</span>
           </div>
 
           <div>
@@ -224,19 +224,19 @@ export const OperationalDashboard = () => {
                   fontSize: "2.1rem",
                   fontWeight: 800,
                   lineHeight: 1,
-                  color: readinessScore >= 75 ? "var(--accent-emerald)" : "var(--accent-primary)"
+                  color: "#FFFFFF"
                 }}
               >
                 {readinessScore}%
               </span>
-              <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>ORS</span>
+              <span style={{ fontSize: "0.8rem", color: "#B8E3D5" }}>ORS</span>
             </div>
-            <div style={{ height: "5px", background: "var(--bg-card-inset)", borderRadius: "var(--radius-full)", marginTop: "12px", overflow: "hidden" }}>
+            <div style={{ height: "5px", background: "rgba(233, 247, 242, 0.2)", borderRadius: "var(--radius-full)", marginTop: "12px", overflow: "hidden" }}>
               <div
                 style={{
                   width: `${Math.min(100, readinessScore)}%`,
                   height: "100%",
-                  background: readinessScore >= 75 ? "var(--accent-emerald)" : "var(--accent-primary)",
+                  background: "#55B89A",
                   borderRadius: "var(--radius-full)",
                   transition: "width 0.4s ease"
                 }}
@@ -244,7 +244,7 @@ export const OperationalDashboard = () => {
             </div>
           </div>
 
-          <div style={{ fontSize: "0.74rem", color: "var(--text-muted)" }}>
+          <div style={{ fontSize: "0.74rem", color: "#E9F7F2" }}>
             Domain {Math.round(vectorRatios.domain)}% • Func {Math.round(vectorRatios.functional)}% • Behav {Math.round(vectorRatios.behavioural)}%
           </div>
         </div>
@@ -439,7 +439,7 @@ export const OperationalDashboard = () => {
                 style={{
                   borderRadius: "50%",
                   border: "1px solid var(--border-medium)",
-                  boxShadow: "0 0 20px rgba(59, 130, 246, 0.16)"
+                  boxShadow: "0 0 20px rgba(22, 140, 131, 0.22)"
                 }}
               />
             </div>

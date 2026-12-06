@@ -1,111 +1,117 @@
 /* ==========================================================================
-   CAPACITY CONNECT — WORLD-CLASS LUXURY DESIGN SYSTEM
-   Agency-Grade "Fine Look" (Deep Obsidian Executive Dark & Studio Porcelain Light)
-   Inspired by Linear, Apple Pro, Vercel & Palantir Foundry
+   CAPACITY CONNECT — MINT & DEEP-TEAL METEOROLOGICAL DESIGN SYSTEM
+   Palette: #E9F7F2 (Mint Mist) • #B8E3D5 (Seafoam) • #55B89A (Emerald Teal)
+            #168C83 (Deep Teal) • #263F3B (Forest Charcoal)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /* --------------------------------------------------------------------------
-   1. DEFAULT THEME: EXECUTIVE OBSIDIAN DARK (Deep, Tactile, High-Tech, Non-Neon)
+   1. DARK THEME: DEEP PINE-TEAL OBSIDIAN
    -------------------------------------------------------------------------- */
-:root,
 [data-theme="dark"] {
   /* Surfaces & Canvas */
-  --bg-canvas: #070A11;
-  --bg-surface: #0D131F;
-  --bg-card: #111827;
-  --bg-card-subtle: rgba(17, 24, 39, 0.7);
-  --bg-card-hover: #162033;
-  --bg-card-inset: #090E17;
-  --bg-card-solid: #111827;
-  --bg-sidebar: #090D17;
-  --border-sidebar: rgba(255, 255, 255, 0.08);
+  --bg-canvas: #0D1917;
+  --bg-surface: #132421;
+  --bg-card: #172B28;
+  --bg-card-subtle: #1D3430;
+  --bg-card-hover: #213B36;
+  --bg-card-inset: #101F1C;
+  --bg-card-solid: #172B28;
+  --bg-sidebar: #12221F;
+  --border-sidebar: rgba(184, 227, 213, 0.14);
 
   /* Hairline Borders & Dividers */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(59, 130, 246, 0.5);
+  --border-subtle: rgba(184, 227, 213, 0.13);
+  --border-medium: rgba(184, 227, 213, 0.24);
+  --border-glass: rgba(184, 227, 213, 0.14);
+  --border-focus: rgba(85, 184, 154, 0.45);
 
-  /* Refined Institutional Color Tokens */
-  --accent-primary: #3B82F6;
-  --accent-primary-hover: #60A5FA;
-  --accent-primary-subtle: rgba(59, 130, 246, 0.12);
-  --accent-primary-border: rgba(59, 130, 246, 0.28);
+  /* Mint & Deep-Teal Tokens */
+  --accent-primary: #55B89A;
+  --accent-primary-hover: #6FD0B3;
+  --accent-primary-subtle: rgba(85, 184, 154, 0.15);
+  --accent-primary-border: rgba(85, 184, 154, 0.34);
 
-  --accent-emerald: #10B981;
-  --accent-emerald-subtle: rgba(16, 185, 129, 0.12);
-  --accent-emerald-border: rgba(16, 185, 129, 0.28);
+  --accent-emerald: #55B89A;
+  --accent-emerald-subtle: rgba(85, 184, 154, 0.14);
+  --accent-emerald-border: rgba(85, 184, 154, 0.32);
+
+  --accent-teal-hero: linear-gradient(135deg, #168C83 0%, #0E5853 100%);
+  --accent-teal-solid: #168C83;
 
   --accent-amber: #F59E0B;
-  --accent-amber-subtle: rgba(245, 158, 11, 0.12);
-  --accent-amber-border: rgba(245, 158, 11, 0.28);
+  --accent-amber-subtle: rgba(245, 158, 11, 0.14);
+  --accent-amber-border: rgba(245, 158, 11, 0.3);
 
-  --accent-rose: #F43F5E;
-  --accent-rose-subtle: rgba(244, 63, 94, 0.12);
-  --accent-rose-border: rgba(244, 63, 94, 0.28);
+  --accent-rose: #FB7185;
+  --accent-rose-subtle: rgba(244, 63, 94, 0.14);
+  --accent-rose-border: rgba(244, 63, 94, 0.3);
 
-  --accent-slate: #64748B;
-  --accent-slate-subtle: rgba(100, 116, 139, 0.12);
+  --accent-slate: #84A9A1;
+  --accent-slate-subtle: rgba(184, 227, 213, 0.1);
 
-  /* Aliases mapped strictly to refined sapphire & slate */
-  --accent-cyan: #3B82F6;
-  --border-cyan: rgba(59, 130, 246, 0.3);
-  --border-emerald: rgba(16, 185, 129, 0.3);
+  /* Aliases mapped strictly to Mint-Teal */
+  --accent-cyan: #55B89A;
+  --border-cyan: rgba(85, 184, 154, 0.32);
+  --border-emerald: rgba(85, 184, 154, 0.32);
   --border-amber: rgba(245, 158, 11, 0.3);
-  --border-rose: rgba(225, 29, 72, 0.3);
+  --border-rose: rgba(244, 63, 94, 0.3);
 
   /* High-Contrast Typography Hierarchy */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --text-dim: #475569;
+  --text-primary: #E9F7F2;
+  --text-secondary: #B8E3D5;
+  --text-muted: #7DA89D;
+  --text-dim: #557B72;
 
   /* Ambient Multi-Stop Soft Shadows */
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-float: 0 16px 36px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --inner-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 6px 24px -4px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(184, 227, 213, 0.08);
+  --shadow-float: 0 18px 38px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(184, 227, 213, 0.12);
+  --inner-bevel: inset 0 1px 0 rgba(233, 247, 242, 0.08);
 
   /* Background Atmospheric Pattern */
   --ambient-mesh: 
-    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 60%),
-    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%),
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    radial-gradient(circle at 20% 0%, rgba(22, 140, 131, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(85, 184, 154, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(184, 227, 213, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 227, 213, 0.025) 1px, transparent 1px);
 }
 
 /* --------------------------------------------------------------------------
-   2. REFINED LIGHT THEME: STUDIO PORCELAIN LIGHT (Pristine, Apple Pro / Stripe)
+   2. DEFAULT LIGHT THEME: AIRY MINT MIST & DEEP TEAL (Matching Reference)
    -------------------------------------------------------------------------- */
+:root,
 [data-theme="light"] {
   /* Surfaces & Canvas */
-  --bg-canvas: #F8FAFC;
+  --bg-canvas: #F3FAF7;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-subtle: #F1F5F9;
-  --bg-card-hover: #F8FAFC;
-  --bg-card-inset: #F8FAFC;
+  --bg-card-subtle: #E9F7F2;
+  --bg-card-hover: #F5FCF9;
+  --bg-card-inset: #E9F7F2;
   --bg-card-solid: #FFFFFF;
   --bg-sidebar: #FFFFFF;
-  --border-sidebar: #E2E8F0;
+  --border-sidebar: #D2EFE5;
 
   /* Hairline Borders & Dividers */
-  --border-subtle: #E2E8F0;
-  --border-medium: #CBD5E1;
-  --border-glass: #E2E8F0;
-  --border-focus: rgba(37, 99, 235, 0.35);
+  --border-subtle: #D5EFE6;
+  --border-medium: #B8E3D5;
+  --border-glass: #D5EFE6;
+  --border-focus: rgba(22, 140, 131, 0.35);
 
-  /* Refined Institutional Color Tokens */
-  --accent-primary: #2563EB;
-  --accent-primary-hover: #1D4ED8;
-  --accent-primary-subtle: #EFF6FF;
-  --accent-primary-border: #BFDBFE;
+  /* Exact Palette Tokens */
+  --accent-primary: #168C83;
+  --accent-primary-hover: #117069;
+  --accent-primary-subtle: #E9F7F2;
+  --accent-primary-border: #B8E3D5;
 
-  --accent-emerald: #059669;
-  --accent-emerald-subtle: #ECFDF5;
-  --accent-emerald-border: #A7F3D0;
+  --accent-emerald: #55B89A;
+  --accent-emerald-subtle: #E9F7F2;
+  --accent-emerald-border: #B8E3D5;
+
+  --accent-teal-hero: linear-gradient(135deg, #0E5854 0%, #168C83 100%);
+  --accent-teal-solid: #168C83;
 
   --accent-amber: #D97706;
   --accent-amber-subtle: #FFFBEB;
@@ -115,34 +121,34 @@
   --accent-rose-subtle: #FEF2F2;
   --accent-rose-border: #FECACA;
 
-  --accent-slate: #475569;
-  --accent-slate-subtle: #F1F5F9;
+  --accent-slate: #4B6A64;
+  --accent-slate-subtle: #E9F7F2;
 
   /* Aliases */
-  --accent-cyan: #2563EB;
-  --border-cyan: #BFDBFE;
-  --border-emerald: #A7F3D0;
+  --accent-cyan: #168C83;
+  --border-cyan: #B8E3D5;
+  --border-emerald: #B8E3D5;
   --border-amber: #FDE68A;
   --border-rose: #FECACA;
 
   /* High-Contrast Typography Hierarchy */
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
-  --text-dim: #94A3B8;
+  --text-primary: #263F3B;
+  --text-secondary: #466560;
+  --text-muted: #6C8A84;
+  --text-dim: #95B0AA;
 
   /* Ambient Multi-Stop Soft Shadows */
-  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.04);
-  --shadow-float: 0 16px 36px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
-  --inner-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-subtle: 0 1px 3px rgba(38, 63, 59, 0.05);
+  --shadow-card: 0 2px 6px rgba(38, 63, 59, 0.04), 0 10px 28px -6px rgba(22, 140, 131, 0.08);
+  --shadow-float: 0 18px 38px -6px rgba(38, 63, 59, 0.12), 0 4px 12px -2px rgba(22, 140, 131, 0.06);
+  --inner-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
   /* Background Atmospheric Pattern */
   --ambient-mesh: 
-    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.04) 0%, transparent 60%),
-    radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.03) 0%, transparent 45%),
-    linear-gradient(rgba(15, 23, 42, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+    radial-gradient(circle at 18% 0%, rgba(184, 227, 213, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(85, 184, 154, 0.12) 0%, transparent 45%),
+    linear-gradient(rgba(38, 63, 59, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 63, 59, 0.018) 1px, transparent 1px);
 }
 
 /* --------------------------------------------------------------------------
@@ -356,17 +362,26 @@ body::before {
   transform: scale(0.98);
 }
 
-/* Primary Sapphire Pill */
+/* Featured Deep-Teal Card (Inspired by Reference Hero Tiles) */
+.card-teal-featured {
+  background: var(--accent-teal-hero);
+  border: 1px solid rgba(184, 227, 213, 0.3);
+  border-radius: var(--radius-lg);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -6px rgba(22, 140, 131, 0.3);
+}
+
+/* Primary Deep-Teal Pill */
 .btn-primary {
-  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  background: linear-gradient(180deg, #1AA197 0%, #168C83 100%);
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 8px rgba(22, 140, 131, 0.26);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #60A5FA 0%, #1D4ED8 100%);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(180deg, #168C83 0%, #0F6B64 100%);
+  box-shadow: 0 6px 16px rgba(22, 140, 131, 0.34);
   transform: translateY(-1px);
 }
 
@@ -383,16 +398,16 @@ body::before {
   border-color: var(--text-muted);
 }
 
-/* Emerald Pill */
+/* Mint-Emerald Pill */
 .btn-emerald {
-  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  background: linear-gradient(180deg, #55B89A 0%, #168C83 100%);
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 2px 8px rgba(85, 184, 154, 0.24);
 }
 
 .btn-emerald:hover {
-  background: linear-gradient(180deg, #34D399 0%, #047857 100%);
+  background: linear-gradient(180deg, #47A78A 0%, #117069 100%);
   transform: translateY(-1px);
 }
 

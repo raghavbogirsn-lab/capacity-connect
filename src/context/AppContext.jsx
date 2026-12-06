@@ -101,14 +101,14 @@ export const AppProvider = ({ children }) => {
   // Navigation within App
   const [activeTab, setActiveTab] = useState("dashboard");
 
-  // Theme Management ('dark' | 'light') - Defaults to Executive Obsidian Dark
+  // Theme Management ('light' | 'dark') - Defaults to Mint & Deep-Teal Light
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("cc_theme") || "dark";
+    return localStorage.getItem("cc_theme_v2") || "light";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("cc_theme", theme);
+    localStorage.setItem("cc_theme_v2", theme);
   }, [theme]);
 
   const toggleTheme = () => {

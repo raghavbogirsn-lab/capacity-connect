@@ -227,7 +227,7 @@ export const ExecutiveDashboard = () => {
                   <td className="mono" style={{ padding: "12px 14px", fontWeight: 700, color: "var(--text-primary)" }}>
                     {item.target}
                   </td>
-                  <td className="mono" style={{ padding: "12px 14px", fontWeight: 800, color: item.delta.includes("-") ? "#059669" : "#2563EB" }}>
+                  <td className="mono" style={{ padding: "12px 14px", fontWeight: 800, color: item.delta.includes("-") ? "var(--accent-emerald)" : "var(--accent-primary)" }}>
                     {item.delta}
                   </td>
                   <td style={{ padding: "12px 14px" }}>
@@ -406,7 +406,7 @@ export const ExecutiveDashboard = () => {
                   <td style={{ padding: "12px 14px", color: "var(--text-secondary)" }}>
                     {row.igot}
                   </td>
-                  <td style={{ padding: "12px 14px", fontWeight: 600, color: "#38BDF8", background: "rgba(6, 182, 212, 0.04)" }}>
+                  <td style={{ padding: "12px 14px", fontWeight: 600, color: "var(--accent-primary)", background: "var(--accent-primary-subtle)" }}>
                     {row.capacityConnect}
                   </td>
                 </tr>

@@ -60,10 +60,10 @@ export const Navbar = () => {
 
   const avatarGradient =
     userRole === "trainer"
-      ? "linear-gradient(135deg, #10B981 0%, #059669 100%)"
+      ? "linear-gradient(135deg, #55B89A 0%, #168C83 100%)"
       : userRole === "admin"
       ? "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)"
-      : "linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)";
+      : "linear-gradient(135deg, #168C83 0%, #263F3B 100%)";
 
   const displayName =
     currentUser?.name ||
@@ -86,12 +86,12 @@ export const Navbar = () => {
             width: "32px",
             height: "32px",
             borderRadius: "9px",
-            background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
-            border: "1px solid rgba(255, 255, 255, 0.18)",
+            background: "linear-gradient(135deg, #263F3B 0%, #168C83 100%)",
+            border: "1px solid rgba(184, 227, 213, 0.35)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
+            boxShadow: "0 2px 8px rgba(22, 140, 131, 0.25)",
             flexShrink: 0
           }}
         >
@@ -174,7 +174,7 @@ export const Navbar = () => {
             border: "none",
             background: currentView === "app" ? "var(--accent-primary)" : "transparent",
             color: currentView === "app" ? "#FFFFFF" : "var(--text-muted)",
-            boxShadow: currentView === "app" ? "0 2px 8px rgba(37, 99, 235, 0.28)" : "none",
+            boxShadow: currentView === "app" ? "0 2px 8px rgba(22, 140, 131, 0.28)" : "none",
             fontSize: "0.75rem",
             fontWeight: currentView === "app" ? 600 : 500,
             cursor: "pointer",

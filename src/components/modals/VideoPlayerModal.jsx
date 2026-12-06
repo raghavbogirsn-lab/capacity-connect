@@ -244,7 +244,7 @@ export const VideoPlayerModal = () => {
               padding: "4px 10px",
               borderRadius: "var(--radius-sm)",
               fontSize: "0.72rem",
-              color: "#38BDF8",
+              color: "#55B89A",
               fontFamily: "var(--font-mono)",
               display: "flex",
               alignItems: "center",
@@ -263,13 +263,13 @@ export const VideoPlayerModal = () => {
                   width: "68px",
                   height: "68px",
                   borderRadius: "50%",
-                  background: "rgba(37, 99, 235, 0.85)",
+                  background: "rgba(22, 140, 131, 0.88)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#fff",
                   cursor: "pointer",
-                  boxShadow: "0 0 25px rgba(37, 99, 235, 0.6)"
+                  boxShadow: "0 0 25px rgba(22, 140, 131, 0.55)"
                 }}
               >
                 <Play size={28} fill="#FFFFFF" style={{ marginLeft: "3px" }} />

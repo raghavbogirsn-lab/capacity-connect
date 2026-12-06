@@ -204,7 +204,7 @@ export const LoginModal = () => {
               width: "42px",
               height: "42px",
               borderRadius: "50%",
-              background: "linear-gradient(135deg, var(--accent-primary) 0%, #1D4ED8 100%)",
+              background: "linear-gradient(135deg, var(--accent-primary) 0%, #263F3B 100%)",
               color: "#fff",
               fontWeight: 800,
               fontSize: "0.95rem",

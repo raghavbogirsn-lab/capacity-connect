@@ -213,12 +213,12 @@ export const FracCompetencyModule = () => {
             {/* Legend */}
             <div style={{ display: "flex", gap: "12px", fontSize: "0.75rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: "rgba(6, 182, 212, 0.4)", border: "1px solid #06B6D4" }} />
+                <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: "rgba(22, 140, 131, 0.3)", border: "1px solid #168C83" }} />
                 <span style={{ color: "var(--accent-cyan)" }}>Target Profile</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: "rgba(16, 185, 129, 0.4)", border: "1px solid #10B981" }} />
-                <span style={{ color: "#34D399" }}>Assessed Skill</span>
+                <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: "rgba(85, 184, 154, 0.4)", border: "1px solid #55B89A" }} />
+                <span style={{ color: "var(--accent-emerald)" }}>Assessed Skill</span>
               </div>
             </div>
           </div>
@@ -234,7 +234,7 @@ export const FracCompetencyModule = () => {
                   cy={centerY}
                   r={maxRadius * level}
                   fill="none"
-                  stroke="rgba(6, 182, 212, 0.15)"
+                  stroke="rgba(22, 140, 131, 0.22)"
                   strokeDasharray={level === 1.0 ? "none" : "3,3"}
                   strokeWidth="1"
                 />
@@ -269,7 +269,7 @@ export const FracCompetencyModule = () => {
                       cx={endX}
                       cy={endY}
                       r={isHovered ? 6 : 3}
-                      fill={isCritical ? "#EF4444" : "#06B6D4"}
+                      fill={isCritical ? "#EF4444" : "#168C83"}
                       style={{ cursor: "pointer", transition: "all 0.2s" }}
                       onMouseEnter={() => setHoveredNode(key)}
                       onMouseLeave={() => setHoveredNode(null)}
@@ -279,7 +279,7 @@ export const FracCompetencyModule = () => {
                     <text
                       x={labelX}
                       y={labelY + 4}
-                      fill={isHovered ? "#38BDF8" : isCritical ? "#F87171" : "#94A3B8"}
+                      fill={isHovered ? "#168C83" : isCritical ? "#F87171" : "var(--text-muted)"}
                       fontSize="9"
                       fontFamily="var(--font-mono)"
                       textAnchor="middle"
@@ -310,11 +310,11 @@ export const FracCompetencyModule = () => {
                 );
               })}
 
-              {/* Polygon 1: Target Profile (Neon Blue Glow) */}
+              {/* Polygon 1: Target Profile */}
               <polygon
                 points={targetPoints}
-                fill="rgba(6, 182, 212, 0.12)"
-                stroke="#06B6D4"
+                fill="rgba(22, 140, 131, 0.12)"
+                stroke="#168C83"
                 strokeWidth="2"
                 strokeDasharray="4,4"
               />
@@ -322,8 +322,8 @@ export const FracCompetencyModule = () => {
               {/* Polygon 2: Trainee Current Assessed Profile */}
               <polygon
                 points={userPoints}
-                fill="rgba(16, 185, 129, 0.22)"
-                stroke="#10B981"
+                fill="rgba(85, 184, 154, 0.25)"
+                stroke="#55B89A"
                 strokeWidth="2.5"
                 style={{ transition: "all 0.35s ease" }}
               />

@@ -94,7 +94,7 @@ export const FracDossierModal = () => {
           </div>
           <div>
             <div style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>OPERATIONAL READINESS</div>
-            <div className="mono" style={{ fontSize: "1.1rem", fontWeight: 800, color: readinessScore >= 75 ? "#059669" : "#2563EB" }}>
+            <div className="mono" style={{ fontSize: "1.1rem", fontWeight: 800, color: readinessScore >= 75 ? "var(--accent-emerald)" : "var(--accent-primary)" }}>
               {readinessScore}% (ORS Index)
             </div>
           </div>

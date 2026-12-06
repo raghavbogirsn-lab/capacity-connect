@@ -97,7 +97,7 @@ export const TrainerCadreManagement = () => {
               fontSize: "0.85rem",
               fontWeight: 700,
               gap: "8px",
-              boxShadow: "0 4px 14px rgba(37, 99, 235, 0.3)"
+              boxShadow: "0 4px 14px rgba(22, 140, 131, 0.28)"
             }}
           >
             <UserPlus size={16} />
@@ -257,14 +257,14 @@ export const TrainerCadreManagement = () => {
                     width: "48px",
                     height: "48px",
                     borderRadius: "12px",
-                    background: "linear-gradient(135deg, var(--accent-primary) 0%, #1D4ED8 100%)",
+                    background: "linear-gradient(135deg, var(--accent-primary) 0%, #263F3B 100%)",
                     color: "#fff",
                     fontWeight: 800,
                     fontSize: "1.1rem",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    boxShadow: "0 4px 10px rgba(37, 99, 235, 0.25)"
+                    boxShadow: "0 4px 10px rgba(22, 140, 131, 0.25)"
                   }}>
                     {trainer.name.split(" ").map(n => n[0]).filter(Boolean).slice(0, 2).join("")}
                   </div>

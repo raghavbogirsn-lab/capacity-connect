@@ -355,19 +355,17 @@ export const QuizEngine = () => {
             Your operational telemetry diagnostics have been synchronized with your FRAC Competency Radar.
           </p>
 
-          <div style={{
+          <div className="grid-three-col" style={{
             margin: "24px 0",
             padding: "20px",
             background: "var(--bg-card-subtle)",
             borderRadius: "var(--radius-lg)",
             border: "1px solid var(--border-subtle)",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr 1fr",
             gap: "16px"
           }}>
             <div>
               <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>ACCURACY SCORE</div>
-              <div className="mono" style={{ fontSize: "1.75rem", fontWeight: 800, color: finalPercentage >= 80 ? "#059669" : "#2563EB" }}>
+              <div className="mono" style={{ fontSize: "1.75rem", fontWeight: 800, color: finalPercentage >= 80 ? "var(--accent-emerald)" : "var(--accent-primary)" }}>
                 {finalPercentage}%
               </div>
             </div>

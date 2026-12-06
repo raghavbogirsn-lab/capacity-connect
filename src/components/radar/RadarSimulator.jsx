@@ -653,7 +653,7 @@ export const RadarSimulator = () => {
               </div>
               <div>
                 <span style={{ color: "var(--text-muted)" }}>Radial Velocity: </span>
-                <strong className="mono" style={{ color: "#38BDF8" }}>{activeScenario.radarCharacteristics.radialVelocity}</strong>
+                <strong className="mono" style={{ color: "var(--accent-primary)" }}>{activeScenario.radarCharacteristics.radialVelocity}</strong>
               </div>
               <div style={{ gridColumn: "span 2" }}>
                 <span style={{ color: "var(--text-muted)" }}>Doppler Signature: </span>

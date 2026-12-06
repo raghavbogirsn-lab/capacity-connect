@@ -93,12 +93,12 @@ export const LandingPage = () => {
               width: "36px",
               height: "36px",
               borderRadius: "50%",
-              background: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
+              background: "linear-gradient(135deg, #263F3B 0%, #168C83 100%)",
+              border: "1px solid rgba(184, 227, 213, 0.35)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)"
+              boxShadow: "0 2px 8px rgba(22, 140, 131, 0.25)"
             }}>
               <Radio size={18} color="#FFFFFF" />
             </div>
@@ -211,7 +211,7 @@ export const LandingPage = () => {
             id="hero-sign-in-btn"
             onClick={() => setActiveModal("login")} 
             className="btn btn-primary btn-lg"
-            style={{ gap: "8px", boxShadow: "0 4px 16px rgba(37, 99, 235, 0.35)" }}
+            style={{ gap: "8px", boxShadow: "0 4px 16px rgba(22, 140, 131, 0.3)" }}
           >
             <LogIn size={16} />
             <span>Sign In to Workstation</span>

@@ -111,7 +111,7 @@ export const VideoLecturesHub = () => {
                 fontSize: "0.85rem",
                 fontWeight: 700,
                 gap: "8px",
-                boxShadow: "0 4px 14px rgba(37, 99, 235, 0.3)"
+                boxShadow: "0 4px 14px rgba(22, 140, 131, 0.28)"
               }}
             >
               <Upload size={16} />
@@ -336,8 +336,8 @@ export const VideoLecturesHub = () => {
                 width: "220px",
                 height: "220px",
                 borderRadius: "50%",
-                border: "1px solid rgba(59, 130, 246, 0.2)",
-                boxShadow: "inset 0 0 20px rgba(59, 130, 246, 0.1)"
+                border: "1px solid rgba(85, 184, 154, 0.28)",
+                boxShadow: "inset 0 0 20px rgba(22, 140, 131, 0.14)"
               }} />
               <div style={{
                 position: "absolute",
@@ -382,11 +382,11 @@ export const VideoLecturesHub = () => {
                 width: "56px",
                 height: "56px",
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
+                background: "linear-gradient(135deg, #168C83 0%, #263F3B 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 6px 20px rgba(37, 99, 235, 0.5)",
+                boxShadow: "0 6px 20px rgba(22, 140, 131, 0.45)",
                 color: "#fff",
                 transition: "transform 0.2s ease",
                 zIndex: 2
