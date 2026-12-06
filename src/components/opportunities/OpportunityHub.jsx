@@ -388,9 +388,9 @@ export const OpportunityHub = () => {
               <div>
                 <div style={{
                   padding: "10px",
-                  background: "rgba(15, 23, 42, 0.8)",
+                  background: "var(--bg-card-inset)",
                   borderRadius: "var(--radius-sm)",
-                  border: "1px solid var(--border-glass)",
+                  border: "1px solid var(--border-subtle)",
                   fontSize: "0.68rem",
                   color: "var(--text-muted)",
                   lineHeight: "1.35",

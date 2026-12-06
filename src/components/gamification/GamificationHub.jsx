@@ -287,8 +287,8 @@ export const GamificationHub = () => {
                   alignItems: "center",
                   padding: "8px 12px",
                   borderRadius: "var(--radius-sm)",
-                  border: peer.isCurrentUser ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
-                  background: peer.isCurrentUser ? "rgba(6, 182, 212, 0.12)" : "rgba(15, 23, 42, 0.6)",
+                  border: peer.isCurrentUser ? "1px solid var(--accent-primary)" : "1px solid var(--border-subtle)",
+                  background: peer.isCurrentUser ? "var(--accent-primary-subtle)" : "var(--bg-card-inset)",
                   fontSize: "0.78rem"
                 }}
               >

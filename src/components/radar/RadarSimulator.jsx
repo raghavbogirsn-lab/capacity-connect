@@ -389,9 +389,9 @@ export const RadarSimulator = () => {
             value={activeScenarioIdx}
             onChange={(e) => setActiveScenarioIdx(Number(e.target.value))}
             style={{
-              background: "#0F172A",
+              background: "var(--bg-card-inset)",
               color: "var(--text-primary)",
-              border: "1px solid var(--border-cyan)",
+              border: "1px solid var(--border-medium)",
               borderRadius: "var(--radius-md)",
               padding: "8px 12px",
               fontSize: "0.825rem",
@@ -436,7 +436,7 @@ export const RadarSimulator = () => {
               <select
                 value={selectedElevation}
                 onChange={(e) => setSelectedElevation(e.target.value)}
-                style={{ background: "#0F172A", color: "var(--accent-cyan)", border: "1px solid var(--border-glass)", borderRadius: "4px", padding: "2px 6px" }}
+                style={{ background: "var(--bg-card-inset)", color: "var(--accent-primary)", border: "1px solid var(--border-medium)", borderRadius: "4px", padding: "2px 6px" }}
               >
                 {["0.5°", "1.5°", "3.0°", "4.5°", "9.0°"].map((el) => (
                   <option key={el} value={el}>{el}</option>
@@ -450,7 +450,7 @@ export const RadarSimulator = () => {
               <select
                 value={rangeRingDistance}
                 onChange={(e) => setRangeRingDistance(Number(e.target.value))}
-                style={{ background: "#0F172A", color: "var(--accent-cyan)", border: "1px solid var(--border-glass)", borderRadius: "4px", padding: "2px 6px" }}
+                style={{ background: "var(--bg-card-inset)", color: "var(--accent-primary)", border: "1px solid var(--border-medium)", borderRadius: "4px", padding: "2px 6px" }}
               >
                 {[50, 100, 250, 500].map((rng) => (
                   <option key={rng} value={rng}>{rng} km</option>
@@ -754,8 +754,8 @@ export const RadarSimulator = () => {
           {/* Integrated IMD SOP Citation Box */}
           <div style={{
             padding: "12px 14px",
-            background: "rgba(15, 23, 42, 0.7)",
-            border: "1px solid var(--border-glass)",
+            background: "var(--bg-card-inset)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: "var(--radius-md)",
             fontSize: "0.72rem",
             color: "var(--text-secondary)",

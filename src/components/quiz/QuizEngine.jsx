@@ -195,13 +195,14 @@ export const QuizEngine = () => {
                 let optionStyle = {
                   padding: "14px 16px",
                   borderRadius: "var(--radius-md)",
-                  border: "1px solid var(--border-glass)",
-                  background: "rgba(15, 23, 42, 0.7)",
+                  border: "1px solid var(--border-medium)",
+                  background: "var(--bg-card-subtle)",
                   color: "var(--text-primary)",
                   textAlign: "left",
                   cursor: answeredState ? "default" : "pointer",
-                  fontSize: "0.85rem",
-                  lineHeight: "1.35",
+                  fontSize: "0.86rem",
+                  fontWeight: 500,
+                  lineHeight: "1.4",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -210,17 +211,18 @@ export const QuizEngine = () => {
 
                 if (answeredState) {
                   if (isCorrect) {
-                    optionStyle.border = "1px solid var(--accent-emerald)";
-                    optionStyle.background = "rgba(16, 185, 129, 0.15)";
-                    optionStyle.color = "#34D399";
+                    optionStyle.border = "1.5px solid var(--accent-emerald)";
+                    optionStyle.background = "rgba(85, 184, 154, 0.22)";
+                    optionStyle.color = "var(--accent-primary)";
+                    optionStyle.fontWeight = 600;
                   } else if (isSelected && !isCorrect) {
-                    optionStyle.border = "1px solid var(--accent-rose)";
-                    optionStyle.background = "rgba(239, 68, 68, 0.15)";
-                    optionStyle.color = "#F87171";
+                    optionStyle.border = "1.5px solid var(--accent-rose)";
+                    optionStyle.background = "var(--accent-rose-subtle)";
+                    optionStyle.color = "var(--accent-rose)";
                   }
                 } else if (isSelected) {
-                  optionStyle.border = "1px solid var(--accent-cyan)";
-                  optionStyle.background = "rgba(6, 182, 212, 0.15)";
+                  optionStyle.border = "1.5px solid var(--accent-primary)";
+                  optionStyle.background = "rgba(22, 140, 131, 0.14)";
                 }
 
                 return (
@@ -232,15 +234,18 @@ export const QuizEngine = () => {
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                       <span className="mono" style={{
-                        width: "24px",
-                        height: "24px",
+                        width: "26px",
+                        height: "26px",
                         borderRadius: "50%",
-                        background: "rgba(255, 255, 255, 0.06)",
+                        background: "var(--bg-surface)",
+                        border: "1px solid var(--border-medium)",
+                        color: "var(--accent-primary)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         fontWeight: 700,
-                        fontSize: "0.75rem"
+                        fontSize: "0.75rem",
+                        flexShrink: 0
                       }}>
                         {opt.key}
                       </span>
@@ -284,11 +289,11 @@ export const QuizEngine = () => {
                   <div style={{
                     padding: "10px 14px",
                     borderRadius: "var(--radius-md)",
-                    background: selectedOption === currentQ.correctAnswer ? "rgba(16, 185, 129, 0.12)" : "rgba(239, 68, 68, 0.12)",
-                    border: selectedOption === currentQ.correctAnswer ? "1px solid rgba(16, 185, 129, 0.3)" : "1px solid rgba(239, 68, 68, 0.3)",
+                    background: selectedOption === currentQ.correctAnswer ? "var(--accent-emerald-subtle)" : "var(--accent-rose-subtle)",
+                    border: selectedOption === currentQ.correctAnswer ? "1px solid var(--accent-emerald-border)" : "1px solid var(--accent-rose-border)",
                     fontSize: "0.825rem",
                     fontWeight: 700,
-                    color: selectedOption === currentQ.correctAnswer ? "#34D399" : "#F87171"
+                    color: selectedOption === currentQ.correctAnswer ? "var(--accent-primary)" : "var(--accent-rose)"
                   }}>
                     {selectedOption === currentQ.correctAnswer ? "CORRECT IDENTIFICATION" : "OPERATIONAL REVISION REQUIRED"}
                   </div>
@@ -332,10 +337,11 @@ export const QuizEngine = () => {
             {/* Compliance Tag at bottom of drawer */}
             <div style={{
               marginTop: "20px",
-              padding: "10px",
-              background: "rgba(255, 255, 255, 0.02)",
+              padding: "10px 12px",
+              background: "var(--bg-card-inset)",
+              border: "1px solid var(--border-subtle)",
               borderRadius: "var(--radius-sm)",
-              fontSize: "0.7rem",
+              fontSize: "0.72rem",
               color: "var(--text-muted)"
             }}>
               Reward: +50 XP on completion | +25 XP Perfect Quiz Bonus. (Points strictly categorized as XP / Learning Points).

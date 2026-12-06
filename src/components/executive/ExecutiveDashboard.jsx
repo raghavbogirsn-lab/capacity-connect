@@ -52,9 +52,8 @@ export const ExecutiveDashboard = () => {
     <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
       
       {/* Header Banner */}
-      <div className="glass-panel" style={{
+      <div className="card-teal-featured" style={{
         padding: "24px",
-        background: "linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.3) 100%)",
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
@@ -63,13 +62,13 @@ export const ExecutiveDashboard = () => {
       }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-            <span className="badge badge-cyan">EXECUTIVE STRATEGY & ROI</span>
-            <span className="badge badge-emerald">PILOT HYPOTHESES</span>
+            <span className="badge" style={{ background: "rgba(233, 247, 242, 0.16)", color: "#E9F7F2", border: "1px solid rgba(184, 227, 213, 0.35)" }}>EXECUTIVE STRATEGY &amp; ROI</span>
+            <span className="badge" style={{ background: "rgba(85, 184, 154, 0.25)", color: "#E9F7F2", border: "1px solid rgba(184, 227, 213, 0.35)" }}>PILOT HYPOTHESES</span>
           </div>
-          <h1 style={{ fontSize: "1.75rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-            Operational Capacity & ROI Impact Overview
+          <h1 style={{ fontSize: "1.75rem", fontWeight: 800, color: "#FFFFFF", letterSpacing: "-0.02em" }}>
+            Operational Capacity &amp; ROI Impact Overview
           </h1>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", maxWidth: "680px", marginTop: "4px" }}>
+          <p style={{ color: "#E9F7F2", fontSize: "0.875rem", maxWidth: "680px", marginTop: "4px" }}>
             Quantifiable operational value, market sizing, competitor differentiation, and proposed pilot performance targets for meteorological capacity building.
           </p>
         </div>
@@ -318,8 +317,8 @@ export const ExecutiveDashboard = () => {
 
           {/* Results Summary Box */}
           <div style={{
-            background: "rgba(15, 23, 42, 0.75)",
-            border: "1px solid var(--border-glass)",
+            background: "var(--bg-card-inset)",
+            border: "1px solid var(--border-medium)",
             borderRadius: "var(--radius-md)",
             padding: "20px",
             display: "flex",
