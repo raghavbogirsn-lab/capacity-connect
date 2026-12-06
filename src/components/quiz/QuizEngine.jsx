@@ -125,8 +125,8 @@ export const QuizEngine = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-purple">15 VERIFIED QUESTIONS</span>
             <span className="badge badge-cyan">SOURCE-FIRST DESIGN</span>
             <span className="badge badge-emerald">ADAPTIVE DIFFICULTY</span>

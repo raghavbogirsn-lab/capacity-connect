@@ -73,8 +73,8 @@ export const OpportunityHub = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-emerald">CENTRAL GOVERNMENT OPPORTUNITY HUB</span>
             <span className="badge badge-cyan">10 VERIFIED CENTRAL SCHEMES</span>
           </div>

@@ -48,8 +48,8 @@ export const GamificationHub = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-amber">GAMIFICATION & RETENTION</span>
             <span className="badge badge-cyan">PROJECT PROPOSED FEATURE</span>
           </div>
@@ -99,7 +99,7 @@ export const GamificationHub = () => {
           Operational Tier Progression (Levels 1 to 3)
         </h2>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "16px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "16px" }}>
           {USER_LEVELS.map((tier) => {
             const isCurrent = currentLevel.level === tier.level;
             const isCompleted = currentLevel.level > tier.level;

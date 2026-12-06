@@ -231,14 +231,15 @@ export const LandingPage = () => {
         <div style={{
           display: "flex",
           alignItems: "center",
-          gap: "10px",
+          gap: "8px",
           flexWrap: "wrap",
           justifyContent: "center",
           background: "var(--bg-surface)",
           border: "1px solid var(--border-medium)",
-          borderRadius: "var(--radius-full)",
-          padding: "6px 14px",
-          marginBottom: "46px",
+          borderRadius: "var(--radius-lg)",
+          padding: "10px 14px",
+          marginBottom: "40px",
+          maxWidth: "100%",
           boxShadow: "var(--shadow-subtle)"
         }}>
           <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
@@ -281,18 +282,18 @@ export const LandingPage = () => {
 
         {/* Hardware-Style "Double-Bezel" Terminal Preview */}
         <div className="double-bezel-shell" style={{ width: "100%", maxWidth: "980px" }}>
-          <div className="double-bezel-core" style={{ padding: "26px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "16px", marginBottom: "20px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#10B981" }} />
-                <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-primary)" }}>
+          <div className="double-bezel-core" style={{ padding: "24px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "16px", marginBottom: "20px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", minWidth: 0 }}>
+                <div style={{ width: "9px", height: "9px", borderRadius: "50%", background: "#10B981", flexShrink: 0 }} />
+                <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--text-primary)" }}>
                   OPERATIONAL COMMAND CONSOLE • LIVE TELEMETRY
                 </span>
                 <span className="badge badge-slate" style={{ fontSize: "0.65rem" }}>
                   IMD STANDARD V4.2
                 </span>
               </div>
-              <div style={{ display: "flex", gap: "8px" }}>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <span className="badge badge-emerald" style={{ fontSize: "0.68rem" }}>
                   ● Radar Engine: 60 FPS Sweep
                 </span>
@@ -303,7 +304,7 @@ export const LandingPage = () => {
             </div>
 
             {/* Quick telemetry mock grid inside preview */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px", textAlign: "left" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "16px", textAlign: "left" }}>
               <div style={{ padding: "16px", background: "var(--bg-card-inset)", borderRadius: "var(--radius-md)", border: "1px solid var(--border-subtle)" }}>
                 <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", textTransform: "uppercase" }}>ACTIVE SCENARIO THREAT</div>
                 <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "4px" }}>Severe Thunderstorm Hook Echo</div>
@@ -722,7 +723,7 @@ export const LandingPage = () => {
             Engineered for high data confidentiality, offline reliability at remote radar posts, and REST API compatibility.
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", textAlign: "left" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "16px", textAlign: "left" }}>
             <div style={{ padding: "16px", background: "var(--bg-card-inset)", borderRadius: "var(--radius-md)", border: "1px solid var(--border-subtle)" }}>
               <ShieldCheck size={20} color="var(--accent-primary)" style={{ marginBottom: "8px" }} />
               <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--text-primary)" }}>STQC Guidelines</div>

@@ -149,7 +149,7 @@ export const ModulesCatalog = () => {
         </div>
 
         {/* Search input */}
-        <div style={{ position: "relative", minWidth: "240px" }}>
+        <div style={{ position: "relative", flex: "1 1 220px", minWidth: 0, maxWidth: "100%" }}>
           <Search size={15} color="var(--text-muted)" style={{ position: "absolute", left: "10px", top: "10px" }} />
           <input
             type="text"

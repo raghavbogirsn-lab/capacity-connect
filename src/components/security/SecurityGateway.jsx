@@ -78,8 +78,8 @@ export const SecurityGateway = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-cyan">STQC SECURITY GUIDELINES COMPLIANT</span>
             <span className="badge badge-emerald">MEGHRAJ GI CLOUD READY</span>
             <span className="badge badge-amber">OAUTH 2.0 API GATEWAY</span>

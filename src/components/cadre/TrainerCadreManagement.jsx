@@ -188,7 +188,7 @@ export const TrainerCadreManagement = () => {
       {/* Filter & Search Bar */}
       <div className="card" style={{ padding: "16px 20px" }}>
         <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 320px", minWidth: "260px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 260px", minWidth: 0 }}>
             <Search size={16} color="var(--text-muted)" />
             <input
               type="text"

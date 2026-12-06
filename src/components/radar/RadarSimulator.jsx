@@ -473,7 +473,8 @@ export const RadarSimulator = () => {
                 border: "2px solid rgba(6, 182, 212, 0.35)",
                 cursor: "crosshair",
                 maxWidth: "100%",
-                height: "auto"
+                height: "auto",
+                aspectRatio: "1 / 1"
               }}
             />
 

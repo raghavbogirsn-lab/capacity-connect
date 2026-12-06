@@ -122,8 +122,8 @@ export const FracCompetencyModule = () => {
         justifyContent: "space-between",
         gap: "16px"
       }}>
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ minWidth: 0, flex: "1 1 280px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <span className="badge badge-emerald">FRAC MODEL ALIGNED</span>
             <span className="badge badge-cyan">iGOT KARMAYOGI SCHEMA COMPATIBLE</span>
           </div>
@@ -136,8 +136,8 @@ export const FracCompetencyModule = () => {
         </div>
 
         {/* Role Track Selector */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: "12px", flexWrap: "wrap", width: "100%", maxWidth: "100%" }}>
+          <div style={{ flex: "1 1 240px", minWidth: 0, maxWidth: "100%" }}>
             <label style={{ fontSize: "0.72rem", color: "var(--text-muted)", display: "block", marginBottom: "4px" }}>
               SELECT OPERATIONAL ROLE TRACK (7 IMD TRACKS)
             </label>
@@ -148,6 +148,8 @@ export const FracCompetencyModule = () => {
                 addToast("Role Benchmark Updated", `Target thresholds calibrated for ${e.target.options[e.target.selectedIndex].text}`, "info");
               }}
               style={{
+                width: "100%",
+                maxWidth: "100%",
                 background: "var(--bg-card-inset)",
                 color: "var(--text-primary)",
                 border: "1px solid var(--border-medium)",
