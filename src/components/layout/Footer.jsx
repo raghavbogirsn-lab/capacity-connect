@@ -23,6 +23,11 @@ export const Footer = () => {
         gap: "14px"
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <img
+            src="/logo.png"
+            alt="Capacity Connect Logo"
+            style={{ width: "22px", height: "22px", borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
+          />
           <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>Capacity Connect</span>
           <span>•</span>
           <span>Operational Competency Platform for Earth Sciences & Meteorological Services</span>

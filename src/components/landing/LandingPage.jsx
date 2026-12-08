@@ -89,19 +89,18 @@ export const LandingPage = () => {
         }}>
           {/* Brand */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "50%",
-              background: "linear-gradient(135deg, #263F3B 0%, #168C83 100%)",
-              border: "1px solid rgba(184, 227, 213, 0.35)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(22, 140, 131, 0.25)"
-            }}>
-              <Radio size={18} color="#FFFFFF" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Capacity Connect Logo"
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "50%",
+                objectFit: "cover",
+                flexShrink: 0,
+                boxShadow: "0 2px 10px rgba(38, 48, 128, 0.25)"
+              }}
+            />
             <div>
               <span style={{ fontSize: "1.02rem", fontWeight: 800, letterSpacing: "-0.025em", color: "var(--text-primary)" }}>
                 Capacity Connect
@@ -772,8 +771,15 @@ export const LandingPage = () => {
         textAlign: "center"
       }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div>
-            <strong style={{ color: "var(--text-primary)" }}>Capacity Connect</strong> — Specialized Competency-Oriented Operational Learning Platform for Earth Sciences & Meteorological Services.
+          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", flexWrap: "wrap" }}>
+            <img
+              src="/logo.png"
+              alt="Capacity Connect Logo"
+              style={{ width: "22px", height: "22px", borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
+            />
+            <span>
+              <strong style={{ color: "var(--text-primary)" }}>Capacity Connect</strong> — Specialized Competency-Oriented Operational Learning Platform for Earth Sciences & Meteorological Services.
+            </span>
           </div>
           <div style={{ color: "var(--text-muted)", fontSize: "0.72rem", lineHeight: "1.5" }}>
             *Points earned are strictly categorized as XP / Learning Points (not civil service promotion credits). Percentage metrics (-35% downtime, +18% forecast accuracy) represent proposed pilot targets/hypotheses to be validated during field trials.

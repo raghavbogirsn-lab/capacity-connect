@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useApp } from "../../context/AppContext";
 import {
-  Radio,
   Flame,
   WifiOff,
   Bell,
@@ -81,22 +80,18 @@ export const Navbar = () => {
     <header className="app-navbar">
       {/* Left: Brand Identity */}
       <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-        <div
+        <img
+          src="/logo.png"
+          alt="Capacity Connect Logo"
           style={{
-            width: "32px",
-            height: "32px",
-            borderRadius: "9px",
-            background: "linear-gradient(135deg, #263F3B 0%, #168C83 100%)",
-            border: "1px solid rgba(184, 227, 213, 0.35)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 2px 8px rgba(22, 140, 131, 0.25)",
-            flexShrink: 0
+            width: "36px",
+            height: "36px",
+            borderRadius: "50%",
+            objectFit: "cover",
+            flexShrink: 0,
+            boxShadow: "0 2px 8px rgba(38, 48, 128, 0.25)"
           }}
-        >
-          <Radio size={15} color="#FFFFFF" />
-        </div>
+        />
 
         <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
           <span

@@ -80,9 +80,16 @@ export const LoginModal = () => {
               <span className="badge badge-emerald">STQC ALIGNED</span>
             </div>
 
-            <h2 style={{ fontSize: "1.45rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-              Capacity Connect Workstation Sign In
-            </h2>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <img
+                src="/logo.png"
+                alt="Capacity Connect Logo"
+                style={{ width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", flexShrink: 0, boxShadow: "0 2px 8px rgba(38, 48, 128, 0.2)" }}
+              />
+              <h2 style={{ fontSize: "1.45rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+                Capacity Connect Workstation Sign In
+              </h2>
+            </div>
             <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginTop: "2px" }}>
               Select your Cadre Entity to load your personalized operational dashboard, telemetry, and privileges.
             </p>
