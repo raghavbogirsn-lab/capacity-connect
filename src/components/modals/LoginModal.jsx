@@ -84,7 +84,7 @@ export const LoginModal = () => {
               <img
                 src="/logo.png"
                 alt="Capacity Connect Logo"
-                style={{ width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", flexShrink: 0, boxShadow: "0 2px 8px rgba(38, 48, 128, 0.2)" }}
+                style={{ width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", flexShrink: 0, boxShadow: "0 2px 8px rgba(22, 140, 131, 0.22)" }}
               />
               <h2 style={{ fontSize: "1.45rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
                 Capacity Connect Workstation Sign In

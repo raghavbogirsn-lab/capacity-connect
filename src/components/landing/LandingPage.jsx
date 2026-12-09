@@ -98,7 +98,7 @@ export const LandingPage = () => {
                 borderRadius: "50%",
                 objectFit: "cover",
                 flexShrink: 0,
-                boxShadow: "0 2px 10px rgba(38, 48, 128, 0.25)"
+                boxShadow: "0 2px 10px rgba(22, 140, 131, 0.24)"
               }}
             />
             <div>
