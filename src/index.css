@@ -794,7 +794,7 @@ body::before {
 .landing-nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   font-size: 0.825rem;
   color: var(--text-secondary);
 }

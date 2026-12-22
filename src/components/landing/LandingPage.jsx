@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useApp } from "../../context/AppContext";
+import { LiveWeatherWidget } from "./LiveWeatherWidget";
 import { 
   MARKET_SIZING, 
   PILOT_TARGET_KPIS, 
@@ -29,9 +30,7 @@ import {
   Activity,
   Sun,
   Moon,
-  LogIn,
-  GraduationCap,
-  Users
+  LogIn
 } from "lucide-react";
 
 export const LandingPage = () => {
@@ -41,8 +40,7 @@ export const LandingPage = () => {
     theme, 
     toggleTheme, 
     addToast,
-    setActiveModal,
-    handleLogin 
+    setActiveModal
   } = useApp();
 
   // Interactive ROI Calculator State
@@ -110,6 +108,9 @@ export const LandingPage = () => {
 
           {/* Nav Anchor Links */}
           <nav className="landing-nav-links">
+            <a href="#live-weather" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
+              Live Weather
+            </a>
             <a href="#market-research" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
               Market Sizing
             </a>
@@ -204,21 +205,15 @@ export const LandingPage = () => {
           Transitioning forecasters from passive lecture syllabi to hands-on Doppler Weather Radar decision execution under time pressure.
         </p>
 
-        {/* Action Buttons: Sign In Primary CTA */}
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px", marginBottom: "26px" }}>
-          <button 
-            id="hero-sign-in-btn"
-            onClick={() => setActiveModal("login")} 
+        {/* Action Buttons (Guest Preview & Research — Sign In stays in top navbar only) */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px", marginBottom: "38px" }}>
+          <button
+            onClick={() => handleLaunchApp("dashboard")}
             className="btn btn-primary btn-lg"
             style={{ gap: "8px", boxShadow: "0 4px 16px rgba(22, 140, 131, 0.3)" }}
           >
-            <LogIn size={16} />
-            <span>Sign In to Workstation</span>
-            <span className="icon-circle"><ArrowUpRight size={15} color="#FFFFFF" /></span>
-          </button>
-
-          <button onClick={() => handleLaunchApp("dashboard")} className="btn btn-secondary btn-lg">
             <span>Direct Guest Preview</span>
+            <span className="icon-circle"><ArrowUpRight size={15} color="#FFFFFF" /></span>
           </button>
 
           <a href="#market-research" className="btn btn-secondary btn-lg">
@@ -226,58 +221,8 @@ export const LandingPage = () => {
           </a>
         </div>
 
-        {/* Quick Entity Sign-In Switcher Strip */}
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          background: "var(--bg-surface)",
-          border: "1px solid var(--border-medium)",
-          borderRadius: "var(--radius-lg)",
-          padding: "10px 14px",
-          marginBottom: "40px",
-          maxWidth: "100%",
-          boxShadow: "var(--shadow-subtle)"
-        }}>
-          <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-            1-Click Entity Login:
-          </span>
-
-          <button
-            id="quick-login-trainee-pill"
-            onClick={() => handleLogin("trainee")}
-            className="badge badge-blue"
-            style={{ border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 11px", fontSize: "0.72rem", fontWeight: 700 }}
-            title="Sign in directly as Trainee Officer (Officer Raghav Kumar)"
-          >
-            <GraduationCap size={12} />
-            <span>Trainee Officer</span>
-          </button>
-
-          <button
-            id="quick-login-trainer-pill"
-            onClick={() => handleLogin("trainer")}
-            className="badge badge-emerald"
-            style={{ border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 11px", fontSize: "0.72rem", fontWeight: 700 }}
-            title="Sign in directly as Trainer / Evaluator (Prof. Meera Kulkarni)"
-          >
-            <Users size={12} />
-            <span>Trainer / Evaluator</span>
-          </button>
-
-          <button
-            id="quick-login-admin-pill"
-            onClick={() => handleLogin("admin")}
-            className="badge badge-amber"
-            style={{ border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 11px", fontSize: "0.72rem", fontWeight: 700 }}
-            title="Sign in directly as System Administrator (Dr. Arvind Rao)"
-          >
-            <ShieldCheck size={12} />
-            <span>System Administrator</span>
-          </button>
-        </div>
+        {/* Live Atmospheric Weather System (Auto-detected + Searchable) */}
+        <LiveWeatherWidget />
 
         {/* Hardware-Style "Double-Bezel" Terminal Preview */}
         <div className="double-bezel-shell" style={{ width: "100%", maxWidth: "980px" }}>
