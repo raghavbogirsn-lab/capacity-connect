@@ -111,14 +111,14 @@ export const LandingPage = () => {
             <a href="#live-weather" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
               Live Weather
             </a>
-            <a href="#market-research" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
-              Market Sizing
-            </a>
             <a href="#pilot-targets" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
               Pilot Targets
             </a>
             <a href="#roi-simulator" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
               ROI Model
+            </a>
+            <a href="#market-research" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
+              Market Sizing
             </a>
             <a href="#differentiation" style={{ color: "inherit", textDecoration: "none", transition: "color 0.2s", whiteSpace: "nowrap" }} onMouseEnter={(e) => e.target.style.color = "var(--text-primary)"} onMouseLeave={(e) => e.target.style.color = "var(--text-secondary)"}>
               Differentiation
@@ -297,90 +297,7 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 3. Market Sizing (TAM / SAM / SOM) Bento Grid */}
-      <section id="market-research" style={{ maxWidth: "1140px", margin: "0 auto", padding: "60px 24px", width: "100%" }}>
-        <div style={{ textAlign: "center", marginBottom: "40px" }}>
-          <span className="badge badge-blue" style={{ marginBottom: "8px" }}>MARKET RESEARCH & SIZING</span>
-          <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.025em" }}>
-            Total Addressable Opportunity (TAM / SAM / SOM)
-          </h2>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", maxWidth: "600px", margin: "6px auto 0" }}>
-            Comprehensive market evaluation of the public sector meteorological and technical earth sciences training landscape.
-          </p>
-        </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" }}>
-          
-          {/* TAM */}
-          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <span className="badge badge-slate" style={{ marginBottom: "12px" }}>TAM • GLOBAL & DOMESTIC</span>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-                {MARKET_SIZING.tam.usd}
-              </div>
-              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-primary)", marginTop: "2px" }}>
-                {MARKET_SIZING.tam.inr}
-              </div>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
-                {MARKET_SIZING.tam.title}
-              </div>
-              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
-                {MARKET_SIZING.tam.desc}
-              </p>
-            </div>
-            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
-              Includes civil protection agencies, state disaster boards, aviation authorities & defense weather wings.
-            </div>
-          </div>
-
-          {/* SAM */}
-          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <span className="badge badge-emerald" style={{ marginBottom: "12px" }}>SAM • 28% PUBLIC SECTOR BASE</span>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-                {MARKET_SIZING.sam.usd}
-              </div>
-              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-emerald)", marginTop: "2px" }}>
-                {MARKET_SIZING.sam.inr}
-              </div>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
-                {MARKET_SIZING.sam.title}
-              </div>
-              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
-                {MARKET_SIZING.sam.desc}
-              </p>
-            </div>
-            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
-              Direct addressable base under Ministry of Earth Sciences (MoES), IMD, and airport meteorological offices.
-            </div>
-          </div>
-
-          {/* SOM */}
-          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <span className="badge badge-amber" style={{ marginBottom: "12px" }}>SOM • 4% TARGET CAPTURE</span>
-              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
-                {MARKET_SIZING.som.usd}
-              </div>
-              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-amber)", marginTop: "2px" }}>
-                {MARKET_SIZING.som.inr}
-              </div>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
-                {MARKET_SIZING.som.title}
-              </div>
-              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
-                {MARKET_SIZING.som.desc}
-              </p>
-            </div>
-            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
-              Early-adopter civil aviation hubs, coastal storm centers, and state university Earth Science departments.
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. Pilot Hypotheses & Target KPIs */}
+      {/* 3. Pilot Hypotheses & Target KPIs */}
       <section id="pilot-targets" style={{ maxWidth: "1140px", margin: "0 auto", padding: "40px 24px", width: "100%" }}>
         <div className="card-premium" style={{ padding: "32px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
@@ -449,7 +366,7 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 5. Interactive ROI & Downtime Cost Simulator */}
+      {/* 4. Interactive ROI & Downtime Cost Simulator */}
       <section id="roi-simulator" style={{ maxWidth: "1140px", margin: "0 auto", padding: "40px 24px", width: "100%" }}>
         <div className="card-premium" style={{ padding: "32px" }}>
           <div style={{ marginBottom: "24px" }}>
@@ -571,6 +488,89 @@ export const LandingPage = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 5. Market Sizing (TAM / SAM / SOM) Bento Grid */}
+      <section id="market-research" style={{ maxWidth: "1140px", margin: "0 auto", padding: "60px 24px", width: "100%" }}>
+        <div style={{ textAlign: "center", marginBottom: "40px" }}>
+          <span className="badge badge-blue" style={{ marginBottom: "8px" }}>MARKET RESEARCH & SIZING</span>
+          <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.025em" }}>
+            Total Addressable Opportunity (TAM / SAM / SOM)
+          </h2>
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", maxWidth: "600px", margin: "6px auto 0" }}>
+            Comprehensive market evaluation of the public sector meteorological and technical earth sciences training landscape.
+          </p>
+        </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" }}>
+          
+          {/* TAM */}
+          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div>
+              <span className="badge badge-slate" style={{ marginBottom: "12px" }}>TAM • GLOBAL & DOMESTIC</span>
+              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+                {MARKET_SIZING.tam.usd}
+              </div>
+              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-primary)", marginTop: "2px" }}>
+                {MARKET_SIZING.tam.inr}
+              </div>
+              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
+                {MARKET_SIZING.tam.title}
+              </div>
+              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
+                {MARKET_SIZING.tam.desc}
+              </p>
+            </div>
+            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+              Includes civil protection agencies, state disaster boards, aviation authorities & defense weather wings.
+            </div>
+          </div>
+
+          {/* SAM */}
+          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div>
+              <span className="badge badge-emerald" style={{ marginBottom: "12px" }}>SAM • 28% PUBLIC SECTOR BASE</span>
+              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+                {MARKET_SIZING.sam.usd}
+              </div>
+              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-emerald)", marginTop: "2px" }}>
+                {MARKET_SIZING.sam.inr}
+              </div>
+              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
+                {MARKET_SIZING.sam.title}
+              </div>
+              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
+                {MARKET_SIZING.sam.desc}
+              </p>
+            </div>
+            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+              Direct addressable base under Ministry of Earth Sciences (MoES), IMD, and airport meteorological offices.
+            </div>
+          </div>
+
+          {/* SOM */}
+          <div className="card-premium" style={{ padding: "28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div>
+              <span className="badge badge-amber" style={{ marginBottom: "12px" }}>SOM • 4% TARGET CAPTURE</span>
+              <div style={{ fontSize: "2.2rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>
+                {MARKET_SIZING.som.usd}
+              </div>
+              <div className="mono" style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--accent-amber)", marginTop: "2px" }}>
+                {MARKET_SIZING.som.inr}
+              </div>
+              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", marginTop: "14px" }}>
+                {MARKET_SIZING.som.title}
+              </div>
+              <p style={{ fontSize: "0.825rem", color: "var(--text-secondary)", marginTop: "6px", lineHeight: "1.5" }}>
+                {MARKET_SIZING.som.desc}
+              </p>
+            </div>
+            <div style={{ marginTop: "20px", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+              Early-adopter civil aviation hubs, coastal storm centers, and state university Earth Science departments.
+            </div>
+          </div>
+
         </div>
       </section>
 
